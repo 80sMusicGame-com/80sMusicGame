@@ -152,7 +152,7 @@ s.setAttribute("data-custom",JSON.stringify(c));s.async=true;(document.head||doc
 
   <div class="card-white">
     <h2>THE SHORT VERSION</h2>
-    <p>80sMusicGame is a free trivia game. We don't ask for your name to play. We measure how people use the site and how they play the games, so we can make better quizzes and tell sponsors how many people we reach. Some features, like the email list, the leaderboard and our forms, send what you enter to the services that run them. We don't sell your email address or anything you type into a form. <span style="background:#fff3a0;color:#000;font-weight:bold;">[CONFIRM: Do you share or sell data from the CRTB site tag for advertising (for example, audience segments)? If yes, say so here and in the section below, and add a Do Not Sell or Share link.]</span></p>
+    <p>80sMusicGame is a free trivia game. We don't ask for your name to play. We measure how people use the site and how they play the games, so we can make better quizzes and tell sponsors how many people we reach. Some features, like the email list, the leaderboard and our forms, send what you enter to the services that run them. We don't sell your email address or anything you type into a form. Data from our CRTB site measurement (described below) may also be used for advertising, including building audience segments for ad targeting. You can opt out at any time: <a href="https://crtb.pixelsonar.com/opt-out" target="_blank" style="color:#8B00FF;">Do Not Sell or Share My Personal Information</a>.</p>
   </div>
 
   <div class="card-white">
@@ -164,9 +164,14 @@ s.setAttribute("data-custom",JSON.stringify(c));s.async=true;(document.head||doc
   <div class="card-white">
     <h2>SITE MEASUREMENT</h2>
     <p><strong>Google Analytics</strong> (Google LLC) tells us how people find and use the site: pages visited, time on site, general location (country or city), and game events such as finishing a grid, your score and lifelines used. Google Analytics uses cookies and a random player ID stored in your browser. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" style="color:#8B00FF;">Google Analytics Opt-out Browser Add-on</a>. Google's privacy policy: <a href="https://policies.google.com/privacy" target="_blank" style="color:#8B00FF;">policies.google.com/privacy</a>.</p>
-    <p><strong>CRTB / Pixelsonar</strong> <span style="background:#fff3a0;color:#000;font-weight:bold;">[CONFIRM: full legal name of the company that operates CRTB]</span> measures visits and engagement on every page. It collects the page address and title, the referring page, your browser and device type, screen size, language, approximate location from your IP address <span style="background:#fff3a0;color:#000;font-weight:bold;">[CONFIRM: is IP-based location stored?]</span>, how far you scroll, clicks (where on the page, not what you type), time on page, and page speed. It stores a random visitor ID in your browser's local storage, not in a cookie. Each visit also includes a description of the page and a summary of your game history from this browser: number of games played, play streak, best, latest and average score, days since you last played, number of visits and whether you've joined the email list. It does not include your name, your email address or the initials you enter on the leaderboard.</p>
-    <p>CRTB honours your browser's <strong>Global Privacy Control</strong> and <strong>Do Not Track</strong> settings. If either is on, CRTB stops tracking you. You can also opt out at <a href="https://crtb.pixelsonar.com/opt-out" target="_blank" style="color:#8B00FF;">crtb.pixelsonar.com/opt-out</a> <span style="background:#fff3a0;color:#000;font-weight:bold;">[CONFIRM: check that this opt-out page works for 80sMusicGame visitors]</span>.</p>
-    <p><span style="background:#fff3a0;color:#000;font-weight:bold;">[CONFIRM: How long does CRTB keep this data? Add the retention period here.]</span></p>
+    <p><strong>CRTB</strong>, a measurement service operated by ContinuumRTB, measures visits and engagement on every page. It collects the page address and title, the referring page, your browser and device type, screen size, language, your IP address (which may be used to estimate your approximate location), how far you scroll, clicks (where on the page, not what you type), time on page, and page speed. It stores a random visitor ID in your browser's local storage, not in a cookie. Each visit also includes a description of the page and a summary of your game history from this browser: number of games played, play streak, best, latest and average score, days since you last played, number of visits and whether you've joined the email list. It does not include your name, your email address or the initials you enter on the leaderboard.</p>
+    <p>CRTB honours your browser's <strong>Global Privacy Control</strong> and <strong>Do Not Track</strong> settings. If either is on, CRTB stops tracking you. You can also opt out at any time on the <a href="https://crtb.pixelsonar.com/opt-out" target="_blank" style="color:#8B00FF;">Do Not Sell or Share My Personal Information</a> page.</p>
+    <p>We and ContinuumRTB keep this data only as long as it is needed for measurement, reporting to sponsors and the advertising uses described below, and then delete or anonymize it.</p>
+  </div>
+
+  <div class="card-white">
+    <h2>DO NOT SELL OR SHARE</h2>
+    <p>Data collected by CRTB may be used for advertising, including to build audience segments for ad targeting. Under some US state privacy laws this can count as "selling" or "sharing" personal information. To opt out, visit <a href="https://crtb.pixelsonar.com/opt-out" target="_blank" style="color:#8B00FF;">Do Not Sell or Share My Personal Information</a>. A Global Privacy Control signal from your browser is treated as an opt-out too.</p>
   </div>
 
   <div class="card-white">
@@ -174,19 +179,19 @@ s.setAttribute("data-custom",JSON.stringify(c));s.async=true;(document.head||doc
     <p><strong>Email list.</strong> If you sign up, your email address goes to our email provider, EmailOctopus, so we can send you updates. Every email has an unsubscribe link.</p>
     <p><strong>Leaderboard.</strong> If you post a high score, we save your three initials, your score, the quiz and the lifelines you used. We also log each Check Answers tap (score, quiz, and device type and screen size) to improve the game. This data is stored with our database provider, Supabase.</p>
     <p><strong>Forms.</strong> Contact, sponsor, claim and request forms send what you enter (such as your name, email and message) through Formspree so it reaches us.</p>
-    <p><strong>What's Your 80s Soul?</strong> Your answers to that personality quiz are sent to an AI service (Anthropic's Claude) to write your reading. <span style="background:#fff3a0;color:#000;font-weight:bold;">[CONFIRM: Is the reading generated through your Supabase function, and is anything stored?]</span></p>
+    <p><strong>What's Your 80s Soul?</strong> Your answers to that personality quiz are sent to an AI service (Anthropic's Claude) to write your reading. Your answers may pass through our database provider, Supabase, on the way.</p>
     <p><strong>Location.</strong> To show local touches in the game, the home page looks up your approximate location (city or region) from your IP address using ipapi.co or ipwho.is.</p>
     <p><strong>Support.</strong> "Buy Len a Coffee" goes to Buy Me a Coffee, which handles payments under its own privacy policy.</p>
   </div>
 
   <div class="card-white">
     <h2>PARTNER AND SPONSOR PAGES</h2>
-    <p>Some pages on this site are made with or for partners and sponsors (for example sponsored quizzes and partner pages). The same measurement described above runs on those pages. If you fill in a form on a partner page, what you enter may be shared with that partner so they can reply to you. <span style="background:#fff3a0;color:#000;font-weight:bold;">[CONFIRM: Is form data from partner pages shared with the partner?]</span></p>
+    <p>Some pages on this site are made with or for partners and sponsors (for example sponsored quizzes and partner pages). The same measurement described above runs on those pages. If you fill in a form on a partner page, what you enter may be shared with that partner so they can reply to you.</p>
   </div>
 
   <div class="card-white">
     <h2>YOUR CHOICES</h2>
-    <p>You can clear your browser's site data at any time. This resets your scores and streak and removes the visitor IDs described above. You can turn on Global Privacy Control in your browser, use the opt-outs above, or unsubscribe from emails. To ask what we hold about you, or to delete it, email us at the address below.</p>
+    <p>You can clear your browser's site data at any time. This resets your scores and streak and removes the visitor IDs described above. You can turn on Global Privacy Control in your browser, use the Do Not Sell or Share opt-out above, or unsubscribe from emails. To ask what we hold about you, or to delete it, email us at the address below.</p>
   </div>
 
   <div class="card-white">
