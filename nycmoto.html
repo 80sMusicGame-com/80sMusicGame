@@ -220,8 +220,31 @@
     .cta-btn { font-size: 1.6em; }
   }
 </style>
+<!-- CRTB site tag (dsid 10): page fields + player game stats -->
+<script>(function(){var c={"page_id":"nycmoto","page_type":"partner_microsite","content_category":"moto_community","theme":"vip_preview","content_format":"landing","partner":"nyc_moto_meetup","monetization":"partner","audience":"nyc_motorcyclists","funnel_stage":"engage","is_conversion":"false","environment":"production"};
+try{var L=window.localStorage,g=function(k){return L.getItem(k)},n=function(k){var v=parseInt(g(k),10);return isNaN(v)?0:v};
+var day=function(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+var games=n("totalQuizzesPlayed"),visits=n("80sGrid_visitCount");
+var lp=[g("80sg_last_played"),g("lastPlayedDate")].filter(function(x){return /^\d{4}-\d{2}-\d{2}$/.test(x||"")}).sort().pop();
+var ds="none";if(lp){var p=lp.split("-"),t=new Date();t.setHours(0,0,0,0);ds=String(Math.max(0,Math.round((t-new Date(+p[0],p[1]-1,+p[2]))/864e5)))}
+var st=n("80sg_streak");if(ds==="none"||+ds>1)st=0;
+var h={};try{h=JSON.parse(g("scoreHistoryV1")||"{}")||{}}catch(e){}
+var ks=Object.keys(h).filter(function(k){return !isNaN(+h[k])}),sum=0,hi=-1;
+ks.forEach(function(k){sum+= +h[k];if(+k>hi)hi=+k});
+c.player_status=games>=5?"regular":games>=1?"player":visits>0?"returning_visitor":"new_visitor";
+c.games_played=String(games);c.play_streak=String(st);
+c.best_score=games||ks.length?String(n("bestQuizScore")):"none";
+c.last_score=hi>=0?String(+h[hi]):"none";
+c.avg_score=ks.length?(sum/ks.length).toFixed(1):"none";
+c.days_since_last_play=ds;c.visit_count=String(visits);
+c.subscribed=g("eoSubscribedV2")==="true"?"yes":"no";
+}catch(e){}
+var s=document.createElement("script");s.src="https://crtb.pixelsonar.com/c.js";s.setAttribute("dsid","10");
+s.setAttribute("data-custom",JSON.stringify(c));s.async=true;(document.head||document.documentElement).appendChild(s);})();</script>
 </head>
 <body>
+<noscript><img src="https://crtb.pixelsonar.com/t?dsid=10&js=0&cd=%7B%22page_id%22%3A%22nycmoto%22%2C%22page_type%22%3A%22partner_microsite%22%2C%22content_category%22%3A%22moto_community%22%2C%22theme%22%3A%22vip_preview%22%2C%22content_format%22%3A%22landing%22%2C%22partner%22%3A%22nyc_moto_meetup%22%2C%22monetization%22%3A%22partner%22%2C%22audience%22%3A%22nyc_motorcyclists%22%2C%22funnel_stage%22%3A%22engage%22%2C%22is_conversion%22%3A%22false%22%2C%22environment%22%3A%22production%22%7D" width="1" height="1" alt="" style="display:none;"></noscript>
+
 <div class="card">
 
   <div class="logo-wrap">

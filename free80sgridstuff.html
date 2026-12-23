@@ -259,8 +259,31 @@
     .success-state { padding: 24px 20px 32px; }
   }
 </style>
+<!-- CRTB site tag (dsid 10): page fields + player game stats -->
+<script>(function(){var c={"page_id":"free80sgridstuff","page_type":"offer","content_category":"music_trivia","theme":"free_pack","content_format":"form","partner":"none","monetization":"organic","audience":"genx_music_fans","funnel_stage":"convert","is_conversion":"false","environment":"production"};
+try{var L=window.localStorage,g=function(k){return L.getItem(k)},n=function(k){var v=parseInt(g(k),10);return isNaN(v)?0:v};
+var day=function(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+var games=n("totalQuizzesPlayed"),visits=n("80sGrid_visitCount");
+var lp=[g("80sg_last_played"),g("lastPlayedDate")].filter(function(x){return /^\d{4}-\d{2}-\d{2}$/.test(x||"")}).sort().pop();
+var ds="none";if(lp){var p=lp.split("-"),t=new Date();t.setHours(0,0,0,0);ds=String(Math.max(0,Math.round((t-new Date(+p[0],p[1]-1,+p[2]))/864e5)))}
+var st=n("80sg_streak");if(ds==="none"||+ds>1)st=0;
+var h={};try{h=JSON.parse(g("scoreHistoryV1")||"{}")||{}}catch(e){}
+var ks=Object.keys(h).filter(function(k){return !isNaN(+h[k])}),sum=0,hi=-1;
+ks.forEach(function(k){sum+= +h[k];if(+k>hi)hi=+k});
+c.player_status=games>=5?"regular":games>=1?"player":visits>0?"returning_visitor":"new_visitor";
+c.games_played=String(games);c.play_streak=String(st);
+c.best_score=games||ks.length?String(n("bestQuizScore")):"none";
+c.last_score=hi>=0?String(+h[hi]):"none";
+c.avg_score=ks.length?(sum/ks.length).toFixed(1):"none";
+c.days_since_last_play=ds;c.visit_count=String(visits);
+c.subscribed=g("eoSubscribedV2")==="true"?"yes":"no";
+}catch(e){}
+var s=document.createElement("script");s.src="https://crtb.pixelsonar.com/c.js";s.setAttribute("dsid","10");
+s.setAttribute("data-custom",JSON.stringify(c));s.async=true;(document.head||document.documentElement).appendChild(s);})();</script>
 </head>
 <body>
+<noscript><img src="https://crtb.pixelsonar.com/t?dsid=10&js=0&cd=%7B%22page_id%22%3A%22free80sgridstuff%22%2C%22page_type%22%3A%22offer%22%2C%22content_category%22%3A%22music_trivia%22%2C%22theme%22%3A%22free_pack%22%2C%22content_format%22%3A%22form%22%2C%22partner%22%3A%22none%22%2C%22monetization%22%3A%22organic%22%2C%22audience%22%3A%22genx_music_fans%22%2C%22funnel_stage%22%3A%22convert%22%2C%22is_conversion%22%3A%22false%22%2C%22environment%22%3A%22production%22%7D" width="1" height="1" alt="" style="display:none;"></noscript>
+
 
 <div class="logo-wrap">
   <a href="/">80s<span>Grid</span>.com</a>
