@@ -575,6 +575,54 @@ body{background:linear-gradient(160deg,#0f5132 0%,#14532d 40%,#7f1d1d 100%) !imp
 .how-to-play{background:linear-gradient(135deg,#d7263d 0%,#1e7a3c 100%) !important;}
 @media (max-width:540px){.xi{width:58px;height:58px}.xb-center .xi{width:72px;height:72px}.xb-item span{font-size:.7em}}
 @media (prefers-reduced-motion:reduce){.xmas-snow,.container::before,.flame{animation:none !important}}
+
+/* ===== HOLIDAY WEEK DAY PICKER ===== */
+#dayPicker{margin:4px 0 14px;padding:12px 10px;border-radius:14px;background:linear-gradient(135deg,#fff5f5,#f0fff4);border:2px solid #1e7a3c;text-align:center;}
+#dayPicker .dp-title{font-family:'Oxanium',Arial,sans-serif;font-weight:700;font-size:.8em;letter-spacing:2px;color:#b3122a;text-transform:uppercase;margin-bottom:8px;}
+#dayPicker .dp-row{display:flex;align-items:center;justify-content:center;gap:6px;}
+#dayPicker .dp-arrow{flex:0 0 auto;padding:10px 12px;border-radius:10px;background:#1e7a3c;color:#fff;font-weight:900;font-size:.85em;text-decoration:none;border:none;}
+#dayPicker .dp-arrow.off{opacity:.3;pointer-events:none;}
+#dayPicker .dp-days{display:flex;gap:6px;}
+#dayPicker .dp-day{position:relative;width:44px;height:44px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;background:#fff;border:2px solid #d7263d;color:#d7263d;font-family:'Oxanium',Arial,sans-serif;font-weight:700;line-height:1;}
+#dayPicker .dp-day small{font-size:.55em;letter-spacing:1px;}
+#dayPicker .dp-day b{font-size:1.15em;}
+#dayPicker .dp-day.current{background:linear-gradient(135deg,#d7263d,#8B00FF);color:#fff;border-color:#8B00FF;box-shadow:0 0 12px rgba(215,38,61,.55);transform:scale(1.08);}
+#dayPicker .dp-day.done::after{content:'\2713';position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#28a745;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+#dayPicker .dp-note{font-size:.72em;color:#555;margin-top:8px;}
+#mainSiteBtn{display:none;margin:0 0 14px;padding:13px 14px;border-radius:12px;text-align:center;text-decoration:none;background:linear-gradient(135deg,#FF1493,#8B00FF);color:#fff;font-family:'Oxanium',Arial,sans-serif;font-weight:700;font-size:.95em;letter-spacing:.5px;box-shadow:0 3px 14px rgba(139,0,255,.35);}
+#mainSiteBtn.show{display:block;}
+/* ===== HOLIDAY RUNNING TOTAL ===== */
+.grid{grid-template-columns:100px repeat(3,minmax(0,1fr));grid-template-rows:minmax(70px,auto) repeat(3,minmax(110px,auto));}
+@media (max-width:768px){.grid{grid-template-columns:80px repeat(3,minmax(0,1fr));grid-template-rows:minmax(60px,auto) repeat(3,minmax(100px,auto));}}
+.grid .cell{min-width:0;overflow-wrap:anywhere;}
+.grid .header{min-width:0;overflow-wrap:break-word;hyphens:manual;}
+@media (max-width:540px){.grid .header.col-header{font-size:.74em;padding:5px 3px;}}
+body{padding-bottom:90px;}
+#dayPicker .dp-days{padding-bottom:16px;}
+#dayPicker .dp-score{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-family:Arial,sans-serif;font-size:10px;font-weight:700;color:#1e7a3c;white-space:nowrap;}
+#dayPicker .dp-day.current .dp-score{color:#8B00FF;}
+#dpTotal{display:inline-block;margin:2px 0 8px;padding:6px 14px;border-radius:20px;background:#1e7a3c;color:#fff;font-family:'Oxanium',Arial,sans-serif;font-weight:700;font-size:.95em;letter-spacing:.5px;box-shadow:0 2px 8px rgba(30,122,60,.35);}
+#dpTotal b{color:#FFD700;font-size:1.15em;}
+#holidayBottomBar{position:fixed;left:0;right:0;bottom:12px;z-index:60;display:flex;justify-content:center;gap:8px;align-items:center;padding:0 8px;pointer-events:none;}
+#holidayCoffeeBtn{pointer-events:auto;padding:8px 14px;border-radius:22px;background:#FFDD00;color:#000;font-family:'Oxanium',Arial,sans-serif;font-weight:700;font-size:.9em;text-decoration:none;white-space:nowrap;border:2px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.35);}
+@media (max-width:400px){#holidayBottomBar{gap:6px;}#holidayTotalPill,#holidayCoffeeBtn{font-size:.8em;padding:7px 10px;}}
+@media (max-width:350px){#holidayCoffeeBtn .hb-lbl{display:none;}}
+#holidayTotalPill{padding:8px 16px;border-radius:22px;background:linear-gradient(135deg,#d7263d,#1e7a3c);color:#fff;font-family:'Oxanium',Arial,sans-serif;font-weight:700;font-size:.9em;letter-spacing:.5px;box-shadow:0 4px 16px rgba(0,0,0,.35);border:2px solid #fff;white-space:nowrap;pointer-events:none;transition:transform .25s;}
+#holidayTotalPill b{color:#FFD700;font-size:1.1em;}
+#holidayTotalPill.bump{transform:scale(1.12);}
+
+#mainSiteBtn span{display:block;font-family:Arial,sans-serif;font-weight:400;font-size:.72em;opacity:.95;margin-top:3px;}
+@media (max-width:480px){#dayPicker{padding:12px 6px;}#dayPicker .dp-row{gap:5px;}#dayPicker .dp-lbl{display:none;}#dayPicker .dp-day{width:36px;height:36px;}#dayPicker .dp-arrow{padding:9px 9px;}#dayPicker .dp-days{gap:4px;}}
+@media (max-width:360px){#dayPicker .dp-row{gap:4px;}#dayPicker .dp-day{width:30px;height:30px;}#dayPicker .dp-day small{font-size:.45em;}#dayPicker .dp-days{gap:3px;}#dayPicker .dp-arrow{padding:7px 6px;}}
+
+/* ===== HOLIDAY GIFT: all multiple choice, so hide lifeline UI ===== */
+html.holiday-all-mc #lifelineBar, html.holiday-all-mc #bonusLifelineOffer, html.holiday-all-mc #stuckPrompt, html.holiday-all-mc #mcToggleBtn, html.holiday-all-mc #lifelineHintText, html.holiday-all-mc #modalBonusBtn{display:none !important;}
+
+/* ===== HOLIDAY WEEK: hide main-site boxes that don't apply here (delete this block to bring them back) ===== */
+#newbieCard{display:none !important;}          /* "New here?" box: typing, 3 lifelines, new game every day */
+#compactStats{display:none !important;}        /* streak + "Next game in" countdown; the Holiday Total replaces it */
+html.holiday-all-mc #noLifelineBadge{display:none !important;}  /* "No Lifelines Used" badge */
+#challengeDailyLink{display:none !important;}  /* daily-quiz link in the challenge banner; the main-site button unlocks after all five */
 </style>
 </head>
 <body>
@@ -706,7 +754,7 @@ body{background:linear-gradient(160deg,#0f5132 0%,#14532d 40%,#7f1d1d 100%) !imp
 <hr style="border:none; border-top:1px solid; border-image:linear-gradient(to right,transparent,#c084fc 20%,#c084fc 80%,transparent) 1; margin:8px 0 4px; opacity:0.5;">
 <div class="how-to-play" id="howToPlayBar">
 <button class="htp-toggle-btn" id="htpBtn" onclick="(function(){var b=document.getElementById('htpBody');var a=document.getElementById('htpArrow');var open=b.classList.contains('open');b.classList.toggle('open');a.textContent=open?'▾':'▴';})()"><span>How to Play</span><span id="htpArrow">▾</span></button>
-<div class="htp-body" id="htpBody">Tap any square and type the answer that matches its column and its row. Often more than one works! Each square is graded the moment you lock it in, so you get one shot per square. Stuck? Use a Lifeline to turn a square into multiple choice. You get 3 per game, so use them wisely! (Put on your raspberry beret and start typing!)</div>
+<div class="htp-body" id="htpBody">&#127873; Holiday gift: every square is multiple choice! Tap a square and pick the answer that matches its column and its row. Each square is graded the moment you pick, so you get one shot per square. Merry Christmas and Happy Hanukkah!</div>
 </div>
 
 <!-- nav status bar removed -->
@@ -745,7 +793,7 @@ body{background:linear-gradient(160deg,#0f5132 0%,#14532d 40%,#7f1d1d 100%) !imp
 <div id="challengeBanner">
   <div class="cb-emoji">🎯</div>
   <div class="cb-title">YOU'VE BEEN CHALLENGED!</div>
-  <div class="cb-body">A friend shared their bonus quiz with you. Give it a shot — then play <strong>today's daily quiz</strong> to get on the leaderboard!</div>
+  <div class="cb-body">A friend challenged you to 80sMusicGame <strong>Holiday Week</strong>. Play all five Christmas grids and see if you can beat their score!</div>
   <a id="challengeDailyLink" href="https://80smusicgame.com/" class="cb-btn">▶ Play Today's Quiz →</a>
 </div>
 <!-- ===== NEW PLAYER HOW IT WORKS (first visit only; preview with ?new=1) ===== -->
@@ -769,6 +817,64 @@ body{background:linear-gradient(160deg,#0f5132 0%,#14532d 40%,#7f1d1d 100%) !imp
   </ol>
   <button type="button" class="nb-go" onclick="newbieDone('go')">Got it, let's play! &#11015;&#65039;</button>
 </div>
+<!-- ===== HOLIDAY WEEK DAY PICKER (all five open) ===== -->
+<div id="dayPicker">
+  <div class="dp-title">&#127876; Pick a Day &middot; All 5 Are Open</div>
+  <div id="dpTotal">&#127873; Holiday Total: <b id="dpTotalNum">0</b> / 45</div>
+  <div class="dp-row">
+    <a class="dp-arrow" id="dpPrev" href="#" aria-label="Previous day">&#9664;<span class="dp-lbl"> Back</span></a>
+    <div class="dp-days" id="dpDays"></div>
+    <a class="dp-arrow" id="dpNext" href="#" aria-label="Next day"><span class="dp-lbl">Next </span>&#9654;</a>
+  </div>
+  <div class="dp-note" id="dpNote"></div>
+</div>
+<div id="holidayBottomBar"><div id="holidayTotalPill" aria-live="polite">&#127876; Holiday Total: <b id="pillTotalNum">0</b> / 45</div><a id="holidayCoffeeBtn" href="https://buymeacoffee.com/80smusicgame" target="_blank" rel="noopener" onclick="try{gtag('event','coffee_click',{location:'holiday_bar',quiz_number:window.QUIZ_NUM});}catch(e){}">&#9749; <span class="hb-lbl">Buy Me a </span>Coffee</a></div>
+<a id="mainSiteBtn" href="https://80smusicgame.com/" onclick="try{gtag('event','main_site_click',{location:'day_picker',quiz_number:window.QUIZ_NUM});}catch(e){}">&#127928; Play the Daily Quiz at 80sMusicGame.com &rarr;<span>New 80s music grid every day, free</span></a>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var FIRST=101, LAST=105;
+  var cur=parseInt(new URLSearchParams(location.search).get('id')||String(getDailyQuizId()),10);
+  if(!(cur>=FIRST&&cur<=LAST)) cur=FIRST;
+  function done(n){var lv={};try{lv=JSON.parse(localStorage.getItem('liveGrid_quiz'+n)||'{}')||{};}catch(e){}return !!lv.done||parseInt(localStorage.getItem('quiz'+n+'Score')||'0')>0;}
+  function url(n){return location.pathname+'?id='+n;}
+  var box=document.getElementById('dpDays'), finished=0;
+  for(var n=FIRST;n<=LAST;n++){
+    var a=document.createElement('a');
+    a.className='dp-day'+(n===cur?' current':'')+(done(n)?' done':'');
+    a.href=url(n); a.innerHTML='<small>DAY</small><b>'+(n-100)+'</b>';
+    a.setAttribute('aria-label','Day '+(n-100)+(done(n)?' (played)':''));
+    if(done(n)) finished++;
+    box.appendChild(a);
+  }
+  var p=document.getElementById('dpPrev'), x=document.getElementById('dpNext');
+  if(cur>FIRST) p.href=url(cur-1); else p.classList.add('off');
+  if(cur<LAST) x.href=url(cur+1); else x.classList.add('off');
+  document.getElementById('dpNote').textContent='You\'re on Day '+(cur-100)+' of 5 \u00b7 '+finished+' of 5 played';
+  // Main-site button appears only once all five holiday grids are finished
+  // Running total: correct squares across all five holiday grids, saved in this browser
+  function dayScore(n){var lv={};try{lv=JSON.parse(localStorage.getItem('liveGrid_quiz'+n)||'{}')||{};}catch(e){}
+    var c=lv.cells||{},k=Object.keys(c),ok=0;k.forEach(function(x){if(c[x]&&c[x].correct)ok++;});return {ok:ok,answered:k.length};}
+  var lastTotal=null;
+  function refreshDone(){
+    var f=0,total=0;
+    document.querySelectorAll('.dp-day').forEach(function(a,i){
+      var n=FIRST+i,d=done(n),sc=dayScore(n); a.classList.toggle('done',d); if(d)f++; total+=sc.ok;
+      var t=a.querySelector('.dp-score'); if(!t){t=document.createElement('span');t.className='dp-score';a.appendChild(t);}
+      t.textContent=sc.answered?sc.ok+'/9':'\u2013';
+    });
+    document.getElementById('dpTotalNum').textContent=total;
+    document.getElementById('pillTotalNum').textContent=total;
+    var pill=document.getElementById('holidayTotalPill');
+    if(lastTotal!==null&&total>lastTotal){pill.classList.add('bump');setTimeout(function(){pill.classList.remove('bump');},300);}
+    lastTotal=total;
+    document.getElementById('dpNote').textContent='You\'re on Day '+(cur-100)+' of 5 \u00b7 '+f+' of 5 played'+(f===5?' \u2014 all done, Merry Christmas!':'');
+    document.getElementById('mainSiteBtn').classList.toggle('show',f===5);
+  }
+  refreshDone();
+  if(typeof window.gradeCellNow==='function'){var _gc=window.gradeCellNow;window.gradeCellNow=function(){var r=_gc.apply(this,arguments);try{refreshDone();}catch(e){}return r;};}
+  if(typeof window.finishGame==='function'){var _fg=window.finishGame;window.finishGame=function(){var r=_fg.apply(this,arguments);try{refreshDone();}catch(e){}return r;};}
+});
+</script>
 <div id="today-label" style="text-align:center;font-size:0.95em;color:#8B00FF;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-family:Georgia,serif;font-weight:bold;">Today's Grid</div>
 <div class="subtitle" id="today-title">Loading...</div>
 <div class="grid">
@@ -2677,13 +2783,9 @@ function getLocalDateStr(d){
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
 function getDailyQuizId(){
-  // HOLIDAY WEEK: Day 1 runs on HOLIDAY_START, then one quiz per day. Before the start it shows Day 1; after Day 5 it stays on Day 5.
-  var HOLIDAY_START='2026-12-18';
-  var FIRST_ID=101, LAST_ID=105;
-  var now=new Date();
-  var todayStr=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
-  var daysSince=Math.round((new Date(todayStr+'T00:00:00')-new Date(HOLIDAY_START+'T00:00:00'))/86400000);
-  return Math.min(LAST_ID,Math.max(FIRST_ID,FIRST_ID+daysSince));
+  // HOLIDAY WEEK: all five grids are open. With no ?id, start the player on the first day they haven't finished.
+  for(var n=101;n<=105;n++){ var lv={};try{lv=JSON.parse(localStorage.getItem('liveGrid_quiz'+n)||'{}')||{};}catch(e){} if(!lv.done && !(parseInt(localStorage.getItem('quiz'+n+'Score')||'0')>0)) return n; }
+  return 101;
 }
 function quizInit(){
   const params=new URLSearchParams(window.location.search);
@@ -2703,7 +2805,7 @@ function quizInit(){
     if(inp) inp.placeholder=rfKeys.includes(key)?'R/F':yesNoKeys.includes(key)?'Y/N':chOptions[key]?'Pick':'Answer';
   });
   const dl=document.getElementById('today-label');
-  if(dl) dl.textContent='Holiday Week \u00b7 '+new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  if(dl) dl.textContent='Holiday Week \u00b7 Day '+(n-100)+' of 5';
   const dt=document.getElementById('today-title'); if(dt) dt.textContent=q.t;
   const da=document.getElementById('today-artists'); if(da) da.textContent=q.a.join(', ');
   const dc={easy:'--badge-color:#28a745;--badge-glow:rgba(40,167,69,0.4)',medium:'--badge-color:#fd7e14;--badge-glow:rgba(253,126,20,0.4)',hard:'--badge-color:#dc3545;--badge-glow:rgba(220,53,69,0.4)'};
@@ -2958,7 +3060,7 @@ function drawGridOnCassette(ctx, W, H) {
 /* ===== HOLIDAY WEEK QUIZ DATA (ids 101-105 so scores never collide with the main quizzes) ===== */
 window.QUIZ_DATA=[
 {n:101,d:'medium',t:'Day 1: Christmas Wrapping',
- a:['A Very Special Christmas','Sang on Band Aid','Wrote an Xmas Song'],
+ a:['On the A Very Special Christmas Album','Sang on Band Aid','Wrote a Christmas Song'],
  r:['Female Lead','From UK or Ireland','From US or Canada'],
  ans:{
   '0-0':['Madonna','Whitney Houston','Pointer Sisters','Eurythmics','Annie Lennox','Pretenders','Chrissie Hynde','Stevie Nicks','Alison Moyet'],
@@ -2983,11 +3085,11 @@ window.QUIZ_DATA=[
   '2-2':['Billy Squier','Rick Springfield','John Waite','Loverboy']
  },
  yn:[],rf:[],ch:{},
- notes:['Wrote an Xmas Song means an original Christmas song (not a cover) released between 1980 and 1989.','Two squares here are rare: only two acts fit each one.','<i>A Very Special Christmas</i> came out in October 1987 and raised money for the Special Olympics.'],
+ notes:['Wrote a Christmas Song means an original Christmas song (not a cover) released between 1980 and 1989.','Two squares here are rare: only two acts fit each one.','<i>A Very Special Christmas</i> came out in October 1987 and raised money for the Special Olympics.'],
  og:{title:"Len's 80sMusicGame.com \u2014 Holiday Week Day 1: Christmas Wrapping",desc:'80s Christmas trivia grid. Match the artists to the categories.',url:''}
 },
 {n:102,d:'hard',t:'Day 2: Little Drummer Boy',
- a:['Covered a Carol','UK Top 10 Xmas Hit','Xmas Song 1980-83'],
+ a:['Covered a Carol','UK Top 10 Christmas Hit','Christmas Song 1980-83'],
  r:['Solo Male Artist','Female-Fronted Act','Male Group or Duo'],
  ans:{
   '0-0':['Bruce Springsteen','David Bowie','Bob Seger','Sting','John Cougar Mellencamp','John Mellencamp','Bryan Adams','Shakin Stevens','Alexander O\'Neal'],
@@ -3012,12 +3114,12 @@ window.QUIZ_DATA=[
   '2-2':['Hall & Oates','Tears for Fears','Wham!','Air Supply']
  },
  yn:[],rf:[],ch:{},
- notes:['Covered a Carol means an 80s recording of a Christmas standard or a traditional carol.','UK Top 10 Xmas Hit means a holiday single that reached the UK Top 10 between 1980 and 1989. Singers on Band Aid II (1989) count.','Xmas Song 1980-83 means a Christmas song first released in those years.'],
+ notes:['Covered a Carol means an 80s recording of a Christmas standard or a traditional carol.','UK Top 10 Christmas Hit means a holiday single that reached the UK Top 10 between 1980 and 1989. Singers on Band Aid II (1989) count.','Christmas Song 1980-83 means a Christmas song first released in those years.'],
  og:{title:"Len's 80sMusicGame.com \u2014 Holiday Week Day 2: Little Drummer Boy",desc:'80s Christmas trivia grid. Covers, chart hits and the early-80s wave.',url:''}
 },
 {n:103,d:'medium',t:'Day 3: Deep Cuts',
  a:['Bowie & Bing','The Waitresses','The Pogues'],
- r:['Year Their Xmas Song Came Out','Name a Lead Singer','UK Chart Peak'],
+ r:['Year Their Christmas Song Came Out','Name a Lead Singer','UK Chart Peak'],
  ans:{
   '0-0':['1982'],'0-1':['1981'],'0-2':['1987'],
   '1-0':['David Bowie','Bing Crosby'],
@@ -3044,7 +3146,7 @@ window.QUIZ_DATA=[
 },
 {n:104,d:'easy',t:'Day 4: Name That Song',
  a:['1980-82','1983-85','1986-88'],
- r:['Song by a UK or Irish Act','Song by a US or Canadian Act','UK Top 10 Xmas Hit'],
+ r:['Song by a UK or Irish Act','Song by a US or Canadian Act','UK Top 10 Christmas Hit'],
  ans:{
   '0-0':['Stop the Cavalry','A Winter\'s Tale','Blue Christmas','Little Town','Peace on Earth','Little Drummer Boy','There Ain\'t No Sanity Clause','Never Mind the Presents'],
   '0-1':['2000 Miles','Last Christmas','Do They Know It\'s Christmas','Thank God It\'s Christmas','Merry Christmas Everyone','Cold as Christmas','Pipes of Peace','The Power of Love'],
@@ -3099,6 +3201,21 @@ window.QUIZ_DATA=[
 ];
 
 /* quiz-data.js on the main site runs quizInit(); do the same here */
+/* ===== HOLIDAY GIFT: every square is multiple choice. Set to false to go back to typed answers + lifelines. ===== */
+window.HOLIDAY_ALL_MC = true;
+if (window.HOLIDAY_ALL_MC) {
+  (window.QUIZ_DATA || []).forEach(function (q) {
+    q.ch = q.ch || {};
+    Object.keys(q.mc || {}).forEach(function (k) {
+      if (q.ch[k]) return;
+      var o = q.mc[k].slice();
+      for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = o[i]; o[i] = o[j]; o[j] = t; }
+      q.ch[k] = o;
+    });
+    q.mc = {};
+  });
+  document.documentElement.classList.add('holiday-all-mc');
+}
 try{quizInit();}catch(e){console.error(e);}
 </script>
 
