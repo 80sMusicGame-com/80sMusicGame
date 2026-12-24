@@ -632,6 +632,7 @@ html:not(.fdc-all-done) #surveyPill{display:none !important;}  /* Email signup b
 #newbieCard{display:none !important;}          /* "New here?" box: typing, 3 lifelines, new game every day */
 #compactStats{display:none !important;}        /* streak + "Next game in" countdown; the Holiday Total replaces it */
 html.holiday-all-mc #noLifelineBadge{display:none !important;}  /* "No Lifelines Used" badge */
+#playAnotherCard{display:none !important;}  /* "Play a Themed Quiz" card: hidden on the holiday page (main-site links unlock only after all three games) */
 #challengeDailyLink{display:none !important;}  /* daily-quiz link in the challenge banner; the main-site button unlocks after all three */
 
 /* ===== HOLIDAY WEEK DIFFICULTY METER (thermometer) ===== */
@@ -654,6 +655,34 @@ html.holiday-all-mc #noLifelineBadge{display:none !important;}  /* "No Lifelines
 /* "Play Today's Regular Quiz" button: hidden until all three games are finished */
 #regularQuizBtn{display:none !important;}
 html.fdc-all-done #regularQuizBtn{display:block !important;}
+</style>
+<style>
+/* ===== FINISH CARD: shown once all three games are done ===== */
+#fdcFinish{display:none;margin:0 0 12px;padding:2px 4px 4px;text-align:center;font-family:'Oxanium',Arial,sans-serif;color:#0f5132;}
+html.fdc-all-done #fdcFinish{display:block;}
+#fdcFinish .ff-eyebrow{font-size:.85em;letter-spacing:2px;text-transform:uppercase;color:#b3122a;font-weight:700;}
+#fdcFinish .ff-score{font-size:2.5em;font-weight:800;line-height:1.05;margin:6px 0 0;color:#1e7a3c;}
+#fdcFinish .ff-score small{font-size:.42em;color:#555;}
+#fdcFinish .ff-label{font-size:.72em;letter-spacing:2px;text-transform:uppercase;color:#555;font-weight:700;}
+#fdcFinish .ff-rank{font-size:1.15em;font-weight:700;margin:4px 0 8px;color:#8B00FF;}
+#fdcFinish .ff-rows{font-size:1em;line-height:1.45;margin:0 0 12px;color:#333;}
+#fdcFinish .ff-rows span{display:block;}
+#fdcShareBtn{display:block;width:100%;padding:15px 12px;border:none;border-radius:14px;background:linear-gradient(135deg,#FF1493,#8B00FF);color:#fff;font-family:'Oxanium',Arial,sans-serif;font-weight:800;font-size:1.2em;cursor:pointer;box-shadow:0 4px 14px rgba(139,0,255,.35);}
+#fdcShareBtn small{display:block;font-family:Arial,sans-serif;font-weight:400;font-size:.62em;opacity:.95;margin-top:3px;}
+#fdcFinish .ff-copied{display:none;margin-top:8px;font-size:.85em;color:#1e7a3c;font-weight:700;}
+#fdcFinish .ff-look{margin-top:14px;font-size:.72em;letter-spacing:1px;color:#555;text-transform:uppercase;font-weight:700;}
+/* finished state of the picker box: share first, circles stay to look back */
+html.fdc-all-done #dayPicker{border:3px solid #ffd23f;}
+html.fdc-all-done #dayPicker .dp-title,html.fdc-all-done #dpTotal,html.fdc-all-done #dayPicker .dp-arrow,html.fdc-all-done #dpNote{display:none !important;}
+/* once all three are done, one share button only */
+html.fdc-all-done #endShareBtn{display:none !important;}
+#dayPicker .dp-day.done::after{top:-9px;right:-12px;width:16px;height:16px;font-size:10px;}
+#dayPicker .dp-days{gap:14px !important;}
+#dayPicker .dp-day small{letter-spacing:0;}
+@media (max-width:480px){#dayPicker .dp-day{width:42px;height:42px;}#dayPicker .dp-day small{font-size:.5em;}}
+@media (max-width:360px){#dayPicker .dp-day{width:38px;height:38px;}#dayPicker .dp-day small{font-size:.45em;}}
+@media (max-width:400px){#fdcFinish .ff-rows{font-size:.9em;letter-spacing:0;}#fdcShareBtn{font-size:1.02em;}}
+@media (max-width:340px){#fdcFinish .ff-rows{font-size:.78em;}#dayPicker .dp-days{gap:12px !important;}}
 </style>
 </head>
 <body>
@@ -917,6 +946,72 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <!-- ===== GAME PICKER, below the squares so players can go straight to the next game (all three open) ===== -->
 <div id="dayPicker">
+<!-- ===== FINISH CARD (all three games done): total, 80s rank, one share button ===== -->
+<div id="fdcFinish" aria-live="polite">
+  <div class="ff-eyebrow">&#127876; All three done! Merry Christmas!</div>
+  <div class="ff-score"><span id="ffTotal">0</span><small> / 27</small></div>
+  <div class="ff-label">Score Total</div>
+  <div class="ff-rank" id="ffRank"></div>
+  <div class="ff-rows" id="ffRows"></div>
+  <button type="button" id="fdcShareBtn">&#128242; Share 80sChristmas with a Friend!<small>Send your score and dare them to beat it</small></button>
+  <div class="ff-copied" id="ffCopied">Copied! Paste it in a text or post.</div>
+  <div class="ff-look">Look back at a game</div>
+</div>
+<script>
+(function(){
+  var URL_='https://80smusicgame.com/christmas/';
+  var KEYS=['0-0','0-1','0-2','1-0','1-1','1-2','2-0','2-1','2-2'];
+  function rank(t){
+    if(t>=27) return '\uD83D\uDC51 Rock Royalty';
+    if(t>=23) return '\uD83D\uDCFA MTV VJ';
+    if(t>=18) return '\uD83D\uDCFC Mixtape Master';
+    if(t>=12) return '\uD83D\uDECD\uFE0F Mall Rat';
+    if(t>=6)  return '\uD83C\uDFA7 Walkman Rookie';
+    return '\u23EA Still Rewinding the Tape';
+  }
+  function data(){
+    var ord=window.HOLIDAY_ORDER||[], total=0, rows=[];
+    ord.forEach(function(n,i){
+      var lv={};try{lv=JSON.parse(localStorage.getItem('liveGrid_quiz'+n)||'{}')||{};}catch(e){}
+      var c=lv.cells||{}, sq='', ok=0;
+      KEYS.forEach(function(k){var x=c[k]; if(x&&x.correct){ok++;sq+='\uD83D\uDFE9';} else sq+='\uD83D\uDFE5';});
+      total+=ok; rows.push({g:i+1,sq:sq,ok:ok});
+    });
+    return {total:total,rows:rows,rank:rank(total)};
+  }
+  function text(d){
+    return '\uD83C\uDF84 The Three Days of Christmas: 80sMusicGame Edition\n'
+      +'I scored '+d.total+'/27 \u2014 '+d.rank+'\n'
+      +d.rows.map(function(r){return 'Game '+r.g+': '+r.sq;}).join('\n')+'\n'
+      +'Think you can beat me? \uD83D\uDC49 '+URL_;
+  }
+  function render(){
+    if(!document.documentElement.classList.contains('fdc-all-done')) return;
+    var d=data();
+    document.getElementById('ffTotal').textContent=d.total;
+    document.getElementById('ffRank').textContent=d.rank;
+    document.getElementById('ffRows').innerHTML=d.rows.map(function(r){return '<span>Game '+r.g+': '+r.sq+'</span>';}).join('');
+  }
+  function share(){
+    var d=data(), t=text(d), done=function(m){try{gtag('event','holiday_total_share',{method:m,score:d.total,rank:d.rank});}catch(e){}};
+    var copy=function(){
+      var ok=function(){var c=document.getElementById('ffCopied');c.style.display='block';setTimeout(function(){c.style.display='none';},3500);done('copy');};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fallback();});} else fallback();
+      function fallback(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();ok();}
+    };
+    var mobile=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    if(navigator.share&&mobile){navigator.share({text:t}).then(function(){done('share_sheet');},function(e){if(!(e&&e.name==='AbortError'))copy();});}
+    else copy();
+  }
+  window.fdcFinishText=function(){return text(data());};
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('fdcShareBtn').addEventListener('click',share);
+    render();
+    new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    var _g=window.gradeCellNow; if(typeof _g==='function'){window.gradeCellNow=function(){var r=_g.apply(this,arguments);try{render();}catch(e){}return r;};}
+  });
+})();
+</script>
   <div class="dp-title">&#127876; Pick a Game &middot; All 3 Are Open</div>
   <div id="dpTotal">&#127873; Score Total: <b id="dpTotalNum">0</b> / 27</div>
   <div class="dp-row">
@@ -938,7 +1033,7 @@ document.addEventListener('DOMContentLoaded',function(){
   style="display:block;margin:0 0 10px;padding:15px 14px;border-radius:14px;text-align:center;text-decoration:none;background:linear-gradient(135deg,#1e7a3c,#d7263d);color:#fff;font-family:'Oxanium',Arial,sans-serif;font-weight:700;font-size:1.15em;line-height:1.25;box-shadow:0 6px 20px rgba(215,38,61,.35);">
   &#127925; Play Today's Regular Quiz &rarr;<span style="display:block;font-family:Arial,sans-serif;font-weight:400;font-size:.68em;opacity:.95;margin-top:4px;">Done with the holiday games? Today's everyday 80s quiz is waiting.</span>
 </a>
-<a id="playAnotherCard" href="#classicQuizzesGrid" onclick="try{gtag('event','play_another_click',{quiz_number:window.QUIZ_NUM});}catch(e){} var g=document.getElementById('classicQuizzesGrid'); if(g){g.scrollIntoView({behavior:'smooth',block:'center'}); return false;}">
+<a id="playAnotherCard" href="https://80smusicgame.com/" onclick="try{gtag('event','play_another_click',{quiz_number:window.QUIZ_NUM});}catch(e){} var g=document.getElementById('classicQuizzesGrid'); if(g&&g.querySelector('a')){g.scrollIntoView({behavior:'smooth',block:'center'}); return false;}">
     <span class="pa-eyebrow">&#127925; Want more 80s?</span>
     <span class="pa-title" id="playAnotherTitle">Play a Themed Quiz</span>
     <span class="pa-go">See this week's quizzes &rarr;</span>
@@ -1098,7 +1193,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div style="font-size:1.5em; margin-bottom:4px;">🎸</div>
   <div style="font-family:'Oxanium',Arial,sans-serif; font-size:1em; font-weight:900; color:#8B00FF; letter-spacing:1px; margin-bottom:4px;">BONUS QUIZ UNLOCKED!</div>
   <div style="font-size:0.8em; color:#555; margin-bottom:10px;">You scored 6+ — you've earned a bonus round featuring Whitney, Marvin &amp; Enya!</div>
-  <a id="bonusBannerLink" href="index.html?id=49" style="display:inline-block; padding:12px 28px; background:linear-gradient(135deg,#FF1493,#8B00FF); color:white; border-radius:10px; font-weight:900; font-size:0.95em; text-decoration:none; letter-spacing:1px; box-shadow:0 4px 14px rgba(255,20,147,0.4);">🎵 Play Your Bonus Quiz →</a>
+  <a id="bonusBannerLink" href="/index.html?id=49" style="display:inline-block; padding:12px 28px; background:linear-gradient(135deg,#FF1493,#8B00FF); color:white; border-radius:10px; font-weight:900; font-size:0.95em; text-decoration:none; letter-spacing:1px; box-shadow:0 4px 14px rgba(255,20,147,0.4);">🎵 Play Your Bonus Quiz →</a>
 </div>
 
 <!-- bonus unlock hint removed -->
@@ -1183,13 +1278,13 @@ document.addEventListener('DOMContentLoaded',function(){
     <span>|</span>
     <a href="/how.html">How2Play</a>
     <span>|</span>
-    <a href="about.html">About</a>
+    <a href="/about.html">About</a>
     <span>|</span>
-    <a href="sponsors.html">Our Sponsors</a>
+    <a href="/sponsors.html">Our Sponsors</a>
     <span>|</span>
-    <a href="collaborate.html">Collaborate</a>
+    <a href="/collaborate.html">Collaborate</a>
     <span>|</span>
-    <a href="privacy.html">Privacy Policy</a>
+    <a href="/privacy.html">Privacy Policy</a>
     <span>|</span>
     <a href="#" onclick="openFeedback(); return false;">Feedback</a>
     <span>|</span>
@@ -2700,7 +2795,7 @@ const QUIZ_NAMES = {
   89:'High Art and Street Beats',90:'Alternative British Landscapes',
   91:'Liverpool Calling',92:'Jangle and Gloom',93:'Synth Pop Sunrise',94:'Ants, Bows and Haircuts',95:'The British Wit Parade'
 };
-function getQuizUrl(n){ return 'index.html?id='+n; }
+function getQuizUrl(n){ return '/index.html?id='+n; }
 function initMcq(){
   var completed=[];
   for(var i=1;i<=95;i++){
@@ -3400,7 +3495,7 @@ function pickPlayAnother(){
     if(!links.length||!card||!t)return;
     const pick=links[Math.floor(Math.random()*links.length)];
     t.textContent=(pick.textContent||'').replace(/\s+/g,' ').trim()||"This week's themed quizzes";
-    card.href=pick.getAttribute('href')||'#classicQuizzesGrid';
+    card.href=pick.getAttribute('href')||'https://80smusicgame.com/';
   }catch(e){}
 }
 /* Order after the game: email signup first (if we don't have their email), then share, then play another.
@@ -3488,6 +3583,10 @@ function showEndScreen(){
   f.style.left=(Math.random()*100)+'vw';f.style.fontSize=(8+Math.random()*12)+'px';
   f.style.animationDuration=(9+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*15)+'s';h.appendChild(f);}
 })();
+</script>
+<script>
+/* The weekly themed quiz list is filled by the main site's quiz-data.js, which this page doesn't load: hide the empty section. */
+window.addEventListener('load',function(){setTimeout(function(){var g=document.getElementById('classicQuizzesGrid');if(g&&!g.querySelector('a')){[g.previousElementSibling,g,g.nextElementSibling].forEach(function(e){if(e)e.style.display='none';});}},300);});
 </script>
 </body>
 </html>
