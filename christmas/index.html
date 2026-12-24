@@ -827,6 +827,14 @@ html.fdc-all-done #regularQuizBtn{display:block !important;}
 <div id="holidayBottomBar"><div id="holidayTotalPill" aria-live="polite"><span class="ht-ico">&#127876; </span>Score Total: <b id="pillTotalNum">0</b> / 27</div><a id="holidayCoffeeBtn" href="https://buymeacoffee.com/80smusicgame" target="_blank" rel="noopener" onclick="try{gtag('event','coffee_click',{location:'holiday_bar',quiz_number:window.QUIZ_NUM});}catch(e){}">&#9749; Buy Us a <span class="hb-xm">Christmas </span>Latte<span class="hb-spark"> &#10052;&#65039;</span></a></div>
 
 <script>
+/* Reveal the answer the player could actually pick: in multiple choice, the correct button, not the first typed answer. */
+function fdcBest(list,opts){
+  list=list||[]; var norm=function(s){return String(s||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');};
+  if(opts&&opts.length){ var L=list.map(norm); for(var i=0;i<opts.length;i++){ if(L.indexOf(norm(opts[i]))>=0) return opts[i]; } }
+  return list[0]||'';
+}
+</script>
+<script>
 /* HOLIDAY WEEK play order, easiest to hardest. Quiz ids stay fixed so saved scores follow their grid. */
 window.HOLIDAY_ORDER=[101,106,105];
 /* Old Name That Song links (?id=104) open the new Game 2 (106). Retired Games 4-5 (?id=102, ?id=103) or any unknown id: drop the id so the player lands on their first unfinished game. */
@@ -2126,7 +2134,7 @@ function checkAnswers(){
       reveal.innerHTML='<div style="font-size:1.5em;color:#28a745;font-weight:900;">\u2713</div><div style="font-size:0.6em;color:#155724;font-weight:700;margin-top:2px;word-break:break-word;">'+input.value+'</div>';
       cell.appendChild(reveal);
     }else{cell.classList.add('incorrect');cell.classList.remove('correct');cellResults.push(false);
-      const bestAnswer=answers[key][0];
+      const bestAnswer=fdcBest(answers[key],(typeof chOptions!=='undefined'&&chOptions)?chOptions[key]:null);
       input.style.display='none';
       const reveal=document.createElement('div');reveal.className='answer-reveal';reveal.style.cssText='text-align:center;line-height:1.3;padding:2px 0;';
       const _isYNCell=yesNoKeys.includes(key)||rfKeys.includes(key)||!!chOptions[key];
@@ -2915,7 +2923,7 @@ function quizInit(){
         } else if(st.incorrect){
           cell.classList.add('incorrect');cell.classList.remove('correct');
           if(inp){inp.value=st.val;inp.style.display='none';}
-          const bestAnswer=(q.ans[k]||[])[0]||'';
+          const bestAnswer=fdcBest(q.ans[k],q.ch&&q.ch[k]);
           if(!cell.querySelector('.answer-reveal')){
             const rv=document.createElement('div');rv.className='answer-reveal';
             rv.style.cssText='text-align:center;line-height:1.3;padding:2px 0;';
@@ -3226,7 +3234,7 @@ function paintCell(cell,raw,ok,animate){
     rv.innerHTML='<div style="font-size:1.5em;color:#28a745;font-weight:900;">✓</div><div style="font-size:0.6em;color:#155724;font-weight:700;margin-top:2px;word-break:break-word;">'+v+'</div>';
   } else {
     cell.classList.add('incorrect');cell.classList.remove('correct');
-    const best=_escHtml((answers[key]||[''])[0]||'');
+    const best=_escHtml(fdcBest(answers[key],(typeof chOptions!=='undefined'&&chOptions)?chOptions[key]:null));
     const btnish=yesNoKeys.includes(key)||rfKeys.includes(key)||!!chOptions[key];
     rv.innerHTML=btnish
       ?'<div style="font-size:1.5em;color:#dc3545;font-weight:900;">✕</div><div style="font-size:0.6em;color:#721c24;font-weight:700;margin-top:1px;word-break:break-word;">You said: '+v+'</div><div style="font-size:0.6em;color:#155724;font-weight:900;margin-top:3px;word-break:break-word;">Answer: '+(best.charAt(0).toUpperCase()+best.slice(1))+'</div>'
@@ -3242,7 +3250,7 @@ function revealUnanswered(){
     const key=_cellKey(cell);const inp=cell.querySelector('input');
     if(inp){inp.style.display='none';inp.style.pointerEvents='none';}
     const old=cell.querySelector('.answer-reveal');if(old)old.remove();
-    const best=_escHtml((answers[key]||[''])[0]||'');
+    const best=_escHtml(fdcBest(answers[key],(typeof chOptions!=='undefined'&&chOptions)?chOptions[key]:null));
     const rv=document.createElement('div');rv.className='answer-reveal';rv.style.cssText='text-align:center;line-height:1.3;padding:2px 0;';
     rv.innerHTML='<div style="font-size:0.55em;color:#888;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Answer</div><div style="font-size:0.6em;color:#444;font-weight:900;margin-top:2px;word-break:break-word;">'+(best.charAt(0).toUpperCase()+best.slice(1))+'</div>';
     cell.appendChild(rv);cell.classList.add('revealed-cell');
