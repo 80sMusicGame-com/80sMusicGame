@@ -10,15 +10,17 @@
 <script src="/analytics.js"></script>
 <title>The Five Days of Christmas: 80sMusicGame Edition</title>
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://80smusicgame.com/">
-<meta property="og:title" content="Len's 80sMusicGame.com — Daily Music Trivia">
-<meta property="og:description" content="The daily 80s music trivia game. Match artists to categories. Free to play, no sign-up required.">
-<meta property="og:image" content="https://raw.githubusercontent.com/80sGrid/80sMusicGame/main/images/header26.jpg">
+<meta property="og:title" content="The Five Days of Christmas: 80sMusicGame Edition">
+<meta property="og:description" content="Five free 80s Christmas music trivia games, every square multiple choice. Play all five and see your score out of 45.">
+<meta name="description" content="Five free 80s Christmas music trivia games, every square multiple choice. Play all five and see your score out of 45.">
+<meta property="og:image" content="https://raw.githubusercontent.com/80sGrid/80sMusicGame/main/images/fdc-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Five Days of Christmas: 80sMusicGame Edition">
 <meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="https://80smusicgame.com/">
-<meta property="twitter:title" content="Len's 80sMusicGame.com — Daily Music Trivia">
-<meta property="twitter:description" content="The daily 80s music trivia game. Match artists to categories. Free to play, no sign-up required.">
-<meta property="twitter:image" content="https://raw.githubusercontent.com/80sGrid/80sMusicGame/main/images/header26.jpg">
+<meta property="twitter:title" content="The Five Days of Christmas: 80sMusicGame Edition">
+<meta property="twitter:description" content="Five free 80s Christmas music trivia games, every square multiple choice. Play all five and see your score out of 45.">
+<meta property="twitter:image" content="https://raw.githubusercontent.com/80sGrid/80sMusicGame/main/images/fdc-share.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Keep the status row (difficulty / coffee / lifeline / signup) inside the screen on every phone */
@@ -619,6 +621,7 @@ body{padding-bottom:90px;}
 html.holiday-all-mc #lifelineBar, html.holiday-all-mc #bonusLifelineOffer, html.holiday-all-mc #stuckPrompt, html.holiday-all-mc #mcToggleBtn, html.holiday-all-mc #lifelineHintText, html.holiday-all-mc #modalBonusBtn{display:none !important;}
 
 /* ===== HOLIDAY WEEK: hide main-site boxes that don't apply here (delete this block to bring them back) ===== */
+html:not(.fdc-all-done) #surveyPill{display:none !important;}  /* Email signup box: hidden until all five games are finished (delete this line to show it after every game) */
 #newbieCard{display:none !important;}          /* "New here?" box: typing, 3 lifelines, new game every day */
 #compactStats{display:none !important;}        /* streak + "Next game in" countdown; the Holiday Total replaces it */
 html.holiday-all-mc #noLifelineBadge{display:none !important;}  /* "No Lifelines Used" badge */
@@ -3120,19 +3123,19 @@ window.QUIZ_DATA=[
   '2-2':['The Waitresses','Run-DMC','Billy Squier','Dan Fogelberg','Ramones','Weird Al Yankovic','Prince','Bryan Adams','Amy Grant','Alabama','New Kids on the Block']
  },
  mc:{
-  '0-0':['Madonna','Elvis Presley','Bing Crosby','Frank Sinatra'],
+  '0-0':['Madonna','Nat King Cole','Louis Armstrong','Frank Sinatra'],
   '0-1':['Bananarama','Bon Jovi','Run-DMC','Van Halen'],
-  '0-2':['The Waitresses','Bing Crosby','Nat King Cole','Gene Autry'],
-  '1-0':['Sting','Mariah Carey','Michael Buble','Bing Crosby'],
-  '1-1':['George Michael','Mariah Carey','Michael Buble','Bing Crosby'],
-  '1-2':['Wham!','Mariah Carey','Michael Buble','Bing Crosby'],
+  '0-2':['The Waitresses','Louis Armstrong','Nat King Cole','Gene Autry'],
+  '1-0':['Sting','Mariah Carey','Michael Buble','Justin Bieber'],
+  '1-1':['George Michael','Mariah Carey','Michael Buble','Taylor Swift'],
+  '1-2':['Wham!','Mariah Carey','Michael Buble','Kelly Clarkson'],
   '2-0':['Bruce Springsteen','Boy George','Simon Le Bon','Spandau Ballet'],
-  '2-1':['Kool & the Gang','Bing Crosby','Elvis Presley','Frank Sinatra'],
+  '2-1':['Kool & the Gang','Nat King Cole','Louis Armstrong','Frank Sinatra'],
   '2-2':['Run-DMC','Boy George','Duran Duran','Spandau Ballet']
  },
  yn:[],rf:[],ch:{},
  notes:['Wrote a Christmas Song means an original Christmas song (not a cover) released between 1980 and 1989.','Easy start to the Five Days of Christmas: every square has one big-name answer.','<i>A Very Special Christmas</i> came out in October 1987 and raised money for the Special Olympics.'],
- og:{title:"The Five Days of Christmas: 80sMusicGame Edition \u2014 Game 1: Christmas Wrapping",desc:'80s Christmas trivia grid. Match the artists to the categories.',url:''}
+ og:{title:"The Five Days of Christmas: 80sMusicGame Edition \u2014 Game 1: Christmas Wrapping",desc:'80s Christmas trivia. Match the artists to the categories.',url:''}
 },
 {n:102,d:'hard',t:'Game 5: Little Drummer Boy',
  a:['Covered a Carol','UK Top 10 Christmas Hit','Christmas Song 1980-83'],
@@ -3161,7 +3164,7 @@ window.QUIZ_DATA=[
  },
  yn:[],rf:[],ch:{},
  notes:['Covered a Carol means an 80s recording of a Christmas standard or a traditional carol.','UK Top 10 Christmas Hit means a holiday single that reached the UK Top 10 between 1980 and 1989. Singers on Band Aid II (1989) count.','Christmas Song 1980-83 means a Christmas song first released in those years.'],
- og:{title:"The Five Days of Christmas: 80sMusicGame Edition \u2014 Game 5: Little Drummer Boy",desc:'80s Christmas trivia grid. Covers, chart hits and the early-80s wave.',url:''}
+ og:{title:"The Five Days of Christmas: 80sMusicGame Edition \u2014 Game 5: Little Drummer Boy",desc:'80s Christmas trivia. Covers, chart hits and the early-80s wave.',url:''}
 },
 {n:103,d:'hard',t:'Game 4: Deep Cuts',
  a:['Bowie & Bing','The Waitresses','The Pogues'],
@@ -3174,7 +3177,7 @@ window.QUIZ_DATA=[
   '2-0':['#3'],'2-1':['#45'],'2-2':['#2']
  },
  mc:{
-  '1-0':['Bing Crosby','Frank Sinatra','Dean Martin','Perry Como'],
+  '1-0':['David Bowie','Bryan Ferry','Rod Stewart','Elton John'],
   '1-1':['Patty Donahue','Debbie Harry','Chrissie Hynde','Lene Lovich'],
   '1-2':['Kirsty MacColl','Sinead O\'Connor','Clare Grogan','Kate Bush']
  },
