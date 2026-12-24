@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, interactive-widget=resizes-content">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FE9N3JWSGN"></script>
 <script src="/analytics.js"></script>
-<title>Len's 80sMusicGame.com — Holiday Week</title>
+<title>The Five Days of Christmas: 80sMusicGame Edition</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://80smusicgame.com/">
 <meta property="og:title" content="Len's 80sMusicGame.com — Daily Music Trivia">
@@ -623,6 +623,27 @@ html.holiday-all-mc #lifelineBar, html.holiday-all-mc #bonusLifelineOffer, html.
 #compactStats{display:none !important;}        /* streak + "Next game in" countdown; the Holiday Total replaces it */
 html.holiday-all-mc #noLifelineBadge{display:none !important;}  /* "No Lifelines Used" badge */
 #challengeDailyLink{display:none !important;}  /* daily-quiz link in the challenge banner; the main-site button unlocks after all five */
+
+/* ===== HOLIDAY WEEK DIFFICULTY METER (thermometer) ===== */
+#hwMeter{margin:0 4px 14px;}
+#hwMeter .hm-top{display:flex;justify-content:space-between;align-items:baseline;font-family:'Oxanium',Arial,sans-serif;font-weight:700;font-size:.72em;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+#hwMeter .hm-easy{color:#1e7a3c;}#hwMeter .hm-hard{color:#d7263d;}
+#hwMeter .hm-mid{color:#555;letter-spacing:1px;}
+#hwMeter .hm-mid b{color:#8B00FF;}
+#hwMeter .hm-row{display:flex;align-items:center;}
+#hwMeter .hm-bulb{flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:#2fbf55;border:2px solid #fff;box-shadow:0 0 0 1.5px #c9c9d6;margin-right:-4px;z-index:1;position:relative;}
+#hwMeter .hm-track{position:relative;flex:1;height:9px;border-radius:0 6px 6px 0;background:#ecebf3;box-shadow:inset 0 0 0 1.5px #c9c9d6;overflow:hidden;}
+#hwMeter .hm-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#2fbf55 0%,#ffd23f 50%,#ff8c1a 75%,#d7263d 100%);background-size:var(--full,100%) 100%;transition:width 1.1s cubic-bezier(.2,.8,.2,1);}
+#hwMeter .hm-tick{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.85);}
+
+/* ===== FIVE DAYS OF CHRISTMAS title ===== */
+.fdc-title{display:block;font-family:'Oxanium',Arial,sans-serif;font-size:1.25em;color:#d7263d;letter-spacing:1px;line-height:1.2;}
+.fdc-sub{display:block;font-size:.85em;color:#1e7a3c;margin-top:3px;}
+@media (max-width:400px){.fdc-title{font-size:1.1em;}}
+
+/* "Play Today's Regular Quiz" button: hidden until all five games are finished */
+#regularQuizBtn{display:none !important;}
+html.fdc-all-done #regularQuizBtn{display:block !important;}
 </style>
 </head>
 <body>
@@ -720,7 +741,7 @@ html.holiday-all-mc #noLifelineBadge{display:none !important;}  /* "No Lifelines
 </picture>
 
 <div style="text-align:center; font-size:1.05em; font-family:Arial, Helvetica, sans-serif; color:#8B00FF; letter-spacing:1px; margin:10px 0 4px; font-weight:bold;">
-  🎄 Holiday Week: 80s Christmas Trivia &nbsp;&middot;&nbsp; No Sign-Up ✨
+  <span class="fdc-title">🎄 The Five Days of Christmas</span><span class="fdc-sub">80sMusicGame Edition &nbsp;&middot;&nbsp; No Sign-Up</span>
 </div>
 
 <!-- ===== HOLIDAY DECOR ===== -->
@@ -779,7 +800,7 @@ html.holiday-all-mc #noLifelineBadge{display:none !important;}  /* "No Lifelines
   </div>
 <div class="nav-replay-note">&#10003; Completed quizzes can be replayed anytime &mdash; they won&rsquo;t use a play.</div>
   <div class="welcome-banner-body">
-    You're playing <strong>Holiday Week</strong>: five 80s Christmas grids, one a day. Each quiz is a 3×3 grid where you match artists to categories.
+    You're playing <strong>The Five Days of Christmas: 80sMusicGame Edition</strong>: five 80s Christmas games. Each game has 9 squares where you match the column to the row.
     <div class="welcome-banner-pills">
       <span class="welcome-pill">🎯 2 free plays per day</span>
       <span class="welcome-pill">🔓 Unlock more with a code or email</span>
@@ -793,7 +814,7 @@ html.holiday-all-mc #noLifelineBadge{display:none !important;}  /* "No Lifelines
 <div id="challengeBanner">
   <div class="cb-emoji">🎯</div>
   <div class="cb-title">YOU'VE BEEN CHALLENGED!</div>
-  <div class="cb-body">A friend challenged you to 80sMusicGame <strong>Holiday Week</strong>. Play all five Christmas grids and see if you can beat their score!</div>
+  <div class="cb-body">A friend challenged you to <strong>The Five Days of Christmas: 80sMusicGame Edition</strong>. Play all five Christmas games and see if you can beat their score!</div>
   <a id="challengeDailyLink" href="https://80smusicgame.com/" class="cb-btn">▶ Play Today's Quiz →</a>
 </div>
 <!-- ===== NEW PLAYER HOW IT WORKS (first visit only; preview with ?new=1) ===== -->
@@ -819,37 +840,41 @@ html.holiday-all-mc #noLifelineBadge{display:none !important;}  /* "No Lifelines
 </div>
 <!-- ===== HOLIDAY WEEK DAY PICKER (all five open) ===== -->
 <div id="dayPicker">
-  <div class="dp-title">&#127876; Pick a Day &middot; All 5 Are Open</div>
+  <div class="dp-title">&#127876; Pick a Game &middot; All 5 Are Open</div>
   <div id="dpTotal">&#127873; Holiday Total: <b id="dpTotalNum">0</b> / 45</div>
   <div class="dp-row">
-    <a class="dp-arrow" id="dpPrev" href="#" aria-label="Previous day">&#9664;<span class="dp-lbl"> Back</span></a>
+    <a class="dp-arrow" id="dpPrev" href="#" aria-label="Previous game">&#9664;<span class="dp-lbl"> Back</span></a>
     <div class="dp-days" id="dpDays"></div>
-    <a class="dp-arrow" id="dpNext" href="#" aria-label="Next day"><span class="dp-lbl">Next </span>&#9654;</a>
+    <a class="dp-arrow" id="dpNext" href="#" aria-label="Next game"><span class="dp-lbl">Next </span>&#9654;</a>
   </div>
   <div class="dp-note" id="dpNote"></div>
 </div>
 <div id="holidayBottomBar"><div id="holidayTotalPill" aria-live="polite">&#127876; Holiday Total: <b id="pillTotalNum">0</b> / 45</div><a id="holidayCoffeeBtn" href="https://buymeacoffee.com/80smusicgame" target="_blank" rel="noopener" onclick="try{gtag('event','coffee_click',{location:'holiday_bar',quiz_number:window.QUIZ_NUM});}catch(e){}">&#9749; <span class="hb-lbl">Buy Me a </span>Coffee</a></div>
-<a id="mainSiteBtn" href="https://80smusicgame.com/" onclick="try{gtag('event','main_site_click',{location:'day_picker',quiz_number:window.QUIZ_NUM});}catch(e){}">&#127928; Play the Daily Quiz at 80sMusicGame.com &rarr;<span>New 80s music grid every day, free</span></a>
+<a id="mainSiteBtn" href="https://80smusicgame.com/" onclick="try{gtag('event','main_site_click',{location:'day_picker',quiz_number:window.QUIZ_NUM});}catch(e){}">&#127928; Play the Daily Quiz at 80sMusicGame.com &rarr;<span>New 80s music game every day, free</span></a>
 <script>
+/* HOLIDAY WEEK play order, easiest to hardest. Quiz ids stay fixed so saved scores follow their grid. */
+window.HOLIDAY_ORDER=[101,104,105,103,102];
+function holidayDay(n){return window.HOLIDAY_ORDER.indexOf(n)+1;}
 document.addEventListener('DOMContentLoaded',function(){
-  var FIRST=101, LAST=105;
+  var ORDER=window.HOLIDAY_ORDER;
   var cur=parseInt(new URLSearchParams(location.search).get('id')||String(getDailyQuizId()),10);
-  if(!(cur>=FIRST&&cur<=LAST)) cur=FIRST;
+  if(ORDER.indexOf(cur)<0) cur=ORDER[0];
+  var ci=ORDER.indexOf(cur);
   function done(n){var lv={};try{lv=JSON.parse(localStorage.getItem('liveGrid_quiz'+n)||'{}')||{};}catch(e){}return !!lv.done||parseInt(localStorage.getItem('quiz'+n+'Score')||'0')>0;}
   function url(n){return location.pathname+'?id='+n;}
   var box=document.getElementById('dpDays'), finished=0;
-  for(var n=FIRST;n<=LAST;n++){
+  for(var di=0;di<ORDER.length;di++){ var n=ORDER[di];
     var a=document.createElement('a');
     a.className='dp-day'+(n===cur?' current':'')+(done(n)?' done':'');
-    a.href=url(n); a.innerHTML='<small>DAY</small><b>'+(n-100)+'</b>';
-    a.setAttribute('aria-label','Day '+(n-100)+(done(n)?' (played)':''));
+    a.href=url(n); a.innerHTML='<small>GAME</small><b>'+(di+1)+'</b>';
+    a.setAttribute('aria-label','Game '+(di+1)+(done(n)?' (played)':''));
     if(done(n)) finished++;
     box.appendChild(a);
   }
   var p=document.getElementById('dpPrev'), x=document.getElementById('dpNext');
-  if(cur>FIRST) p.href=url(cur-1); else p.classList.add('off');
-  if(cur<LAST) x.href=url(cur+1); else x.classList.add('off');
-  document.getElementById('dpNote').textContent='You\'re on Day '+(cur-100)+' of 5 \u00b7 '+finished+' of 5 played';
+  if(ci>0) p.href=url(ORDER[ci-1]); else p.classList.add('off');
+  if(ci<ORDER.length-1) x.href=url(ORDER[ci+1]); else x.classList.add('off');
+  document.getElementById('dpNote').textContent='You\'re on Game '+(ci+1)+' of 5 \u00b7 '+finished+' of 5 played';
   // Main-site button appears only once all five holiday grids are finished
   // Running total: correct squares across all five holiday grids, saved in this browser
   function dayScore(n){var lv={};try{lv=JSON.parse(localStorage.getItem('liveGrid_quiz'+n)||'{}')||{};}catch(e){}
@@ -858,7 +883,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function refreshDone(){
     var f=0,total=0;
     document.querySelectorAll('.dp-day').forEach(function(a,i){
-      var n=FIRST+i,d=done(n),sc=dayScore(n); a.classList.toggle('done',d); if(d)f++; total+=sc.ok;
+      var n=ORDER[i],d=done(n),sc=dayScore(n); a.classList.toggle('done',d); if(d)f++; total+=sc.ok;
       var t=a.querySelector('.dp-score'); if(!t){t=document.createElement('span');t.className='dp-score';a.appendChild(t);}
       t.textContent=sc.answered?sc.ok+'/9':'\u2013';
     });
@@ -867,16 +892,36 @@ document.addEventListener('DOMContentLoaded',function(){
     var pill=document.getElementById('holidayTotalPill');
     if(lastTotal!==null&&total>lastTotal){pill.classList.add('bump');setTimeout(function(){pill.classList.remove('bump');},300);}
     lastTotal=total;
-    document.getElementById('dpNote').textContent='You\'re on Day '+(cur-100)+' of 5 \u00b7 '+f+' of 5 played'+(f===5?' \u2014 all done, Merry Christmas!':'');
+    document.getElementById('dpNote').textContent='You\'re on Game '+(ci+1)+' of 5 \u00b7 '+f+' of 5 played'+(f===5?' \u2014 all done, Merry Christmas!':'');
     document.getElementById('mainSiteBtn').classList.toggle('show',f===5);
+    document.documentElement.classList.toggle('fdc-all-done',f===5);
   }
   refreshDone();
   if(typeof window.gradeCellNow==='function'){var _gc=window.gradeCellNow;window.gradeCellNow=function(){var r=_gc.apply(this,arguments);try{refreshDone();}catch(e){}return r;};}
   if(typeof window.finishGame==='function'){var _fg=window.finishGame;window.finishGame=function(){var r=_fg.apply(this,arguments);try{refreshDone();}catch(e){}return r;};}
 });
 </script>
-<div id="today-label" style="text-align:center;font-size:0.95em;color:#8B00FF;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-family:Georgia,serif;font-weight:bold;">Today's Grid</div>
+<div id="today-label" style="text-align:center;font-size:0.95em;color:#8B00FF;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;font-family:Georgia,serif;font-weight:bold;">The Five Days of Christmas</div>
 <div class="subtitle" id="today-title">Loading...</div>
+<!-- ===== HOLIDAY WEEK DIFFICULTY METER ===== -->
+<div id="hwMeter" aria-label="Difficulty">
+  <div class="hm-top"><span class="hm-easy">Easy</span><span class="hm-mid" id="hmMid"></span><span class="hm-hard">Hard</span></div>
+  <div class="hm-row"><span class="hm-bulb" aria-hidden="true"></span><div class="hm-track"><div class="hm-fill" id="hmFill"></div><span class="hm-tick" style="left:20%"></span><span class="hm-tick" style="left:40%"></span><span class="hm-tick" style="left:60%"></span><span class="hm-tick" style="left:80%"></span></div></div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var NAMES=['Easiest','Easy','Medium','Hard','Hardest'];
+  var n=window.QUIZ_NUM, day=(typeof holidayDay==='function')?holidayDay(n):0;
+  if(day<1||day>5) return;
+  var fill=document.getElementById('hmFill'), pct=day*20;
+  fill.style.setProperty('--full',(10000/pct)+'%');   // keep the full green-to-red scale, so a short fill stays green
+  requestAnimationFrame(function(){setTimeout(function(){fill.style.width=pct+'%';},60);});
+  document.getElementById('hmMid').innerHTML='Game '+day+' &middot; <b>'+NAMES[day-1]+'</b>';
+  // Make the difficulty badge agree with the meter
+  var st=document.getElementById('diff-stars'); if(st){var h='';for(var i=1;i<=5;i++)h+=(i<=day?'&#9733;':'&#9734;');st.innerHTML=h;}
+  var lb=document.getElementById('diff-label'); if(lb) lb.textContent=NAMES[day-1];
+});
+</script>
 <div class="grid">
 <div class="header" style="grid-row:1; grid-column:1; background:transparent;"></div>
 <div class="header col-header" id="col1" style="grid-column:2;">—</div><div class="header col-header" id="col2" style="grid-column:3;">—</div><div class="header col-header" id="col3" style="grid-column:4;">—</div>
@@ -890,10 +935,10 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <!-- DIFFICULTY + LIFELINE ROW -->
 <div id="endActions" style="display:none;">
-  <button type="button" id="endShareBtn" onclick="try{gtag('event','end_share_click',{quiz_number:window.QUIZ_NUM});}catch(e){} shareQuizEmoji();">&#128242; Challenge Your Friends<span>Send them your &#129001;&#128997; grid and see who knows their 80s</span></button>
+  <button type="button" id="endShareBtn" onclick="try{gtag('event','end_share_click',{quiz_number:window.QUIZ_NUM});}catch(e){} shareQuizEmoji();">&#128242; Challenge Your Friends<span>Send them your &#129001;&#128997; results and see who knows their 80s</span></button>
   <a id="regularQuizBtn" href="https://80smusicgame.com/" onclick="try{gtag('event','regular_quiz_click',{quiz_number:window.QUIZ_NUM});}catch(e){}"
   style="display:block;margin:0 0 10px;padding:15px 14px;border-radius:14px;text-align:center;text-decoration:none;background:linear-gradient(135deg,#1e7a3c,#d7263d);color:#fff;font-family:'Oxanium',Arial,sans-serif;font-weight:700;font-size:1.15em;line-height:1.25;box-shadow:0 6px 20px rgba(215,38,61,.35);">
-  &#127925; Play Today's Regular Quiz &rarr;<span style="display:block;font-family:Arial,sans-serif;font-weight:400;font-size:.68em;opacity:.95;margin-top:4px;">Done with the holiday grid? Today's everyday 80s quiz is waiting.</span>
+  &#127925; Play Today's Regular Quiz &rarr;<span style="display:block;font-family:Arial,sans-serif;font-weight:400;font-size:.68em;opacity:.95;margin-top:4px;">Done with the holiday games? Today's everyday 80s quiz is waiting.</span>
 </a>
 <a id="playAnotherCard" href="#classicQuizzesGrid" onclick="try{gtag('event','play_another_click',{quiz_number:window.QUIZ_NUM});}catch(e){} var g=document.getElementById('classicQuizzesGrid'); if(g){g.scrollIntoView({behavior:'smooth',block:'center'}); return false;}">
     <span class="pa-eyebrow">&#127925; Want more 80s?</span>
@@ -922,7 +967,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div id="shareCard" style="display:none; flex:1; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:14px; border-radius:10px; border:2px solid #00CED1; background:linear-gradient(135deg,#eafcff,#e6f0ff); box-shadow:0 0 12px rgba(0,206,209,0.35); text-align:center;">
     <div style="font-size:2em; line-height:1;">&#128242;</div>
     <div style="font-size:0.95em; font-weight:900; color:#0b4f8a; font-family:'Oxanium',Arial,sans-serif; letter-spacing:0.5px;">Know someone who'd love this?</div>
-    <div style="font-size:0.82em; color:#555; line-height:1.4;">Send them today's grid and see who knows their 80s better.</div>
+    <div style="font-size:0.82em; color:#555; line-height:1.4;">Send them your score and see who knows their 80s better.</div>
     <button type="button" onclick="try{gtag('event','share_card_click',{quiz_number:window.QUIZ_NUM});}catch(e){} shareQuizEmoji();" style="background:linear-gradient(135deg,#00CED1,#1E90FF); color:#fff; border:none; border-radius:22px; padding:10px 22px; font-size:0.88em; font-weight:900; cursor:pointer; box-shadow:0 3px 14px rgba(30,144,255,0.35);">Share With Your Friends</button>
   </div>
   <!-- Lifeline pill -->
@@ -1100,7 +1145,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- SHARE BUTTON -->
 <div style="margin-bottom:10px;">
   <button onclick="shareQuizEmoji()" style="width:100%; background:linear-gradient(135deg,#FF1493,#8B00FF); color:white; border:none; padding:14px 16px; border-radius:10px; cursor:pointer; font-size:1em; font-weight:900; box-shadow:0 4px 15px rgba(255,20,147,0.3); letter-spacing:1px;">
-    &#128242; Share Your Score<br><span style="font-size:0.75em; font-weight:400; opacity:0.9;">Copies emoji grid — paste anywhere!</span>
+    &#128242; Share Your Score<br><span style="font-size:0.75em; font-weight:400; opacity:0.9;">Copies your emoji results — paste anywhere!</span>
   </button>
 </div>
 </div>
@@ -1716,10 +1761,10 @@ function shareQuizEmoji(){
   if(hasPlayed){
     let _sc=score,_ll=0;
     try{_sc=liveCounts().correct;const _lv=_readLive();_ll=_lv.lifelinesUsed||0;}catch(e){}
-    text="Len's 80sMusicGame #"+(window.QUIZ_NUM||'')+' 🎸\n'
+    text="The Five Days of Christmas: 80sMusicGame Edition \u00b7 Game "+((typeof holidayDay==='function'&&holidayDay(window.QUIZ_NUM))||'')+' 🎄\n'
       +'\''+quizTitle+'\'\n\n'
       +grid+'\n\n'
-      +'Score: '+_sc+'/9 · '+(_ll===0?'No Lifelines':_ll+' Lifeline'+(_ll===1?'':'s')+' Used')+'\n'
+      +'Score: '+_sc+'/9'+(window.HOLIDAY_ALL_MC?' · Merry Christmas!':' · '+(_ll===0?'No Lifelines':_ll+' Lifeline'+(_ll===1?'':'s')+' Used'))+'\n'
       +'Can you beat me? 👉 '+challengeUrl;
   } else {
     text='🎸 Think you know your 80s music?\n'
@@ -1846,7 +1891,7 @@ function drawCassetteCard(score){
   const artistsEl=document.querySelector('.quiz-artists, [id*="artists"], .subtitle-artists');
   c.textAlign='center';c.font='bold 13px Arial';c.fillStyle='#1a1a1a';
   // Quiz number line
-  c.fillText('QUIZ '+window.QUIZ_NUM,W/2,ly+22);
+  c.fillText('FIVE DAYS OF CHRISTMAS \u00b7 GAME '+holidayDay(window.QUIZ_NUM),W/2,ly+22);
   // Quiz title — clamp to fit
   c.font='bold 9px Arial';c.fillStyle='#333';
   const maxW=lw-20;
@@ -1879,8 +1924,8 @@ function drawCassetteCard(score){
   c.font='6px Arial';c.fillStyle='rgba(255,20,147,0.8)';c.fillText('80sMUSICGAME.COM',starX+17,bsy+9);
   // Quiz-N bottom left
   c.textAlign='left';c.font='bold 15px Arial';c.fillStyle='#fff';
-  c.fillText('Quiz-',lx+8,bsy+bsh-7);c.fillStyle='#8B00FF';
-  c.fillText(String(QUIZ_NUM),lx+8+c.measureText('Quiz-').width,bsy+bsh-7);
+  c.fillText('Game-',lx+8,bsy+bsh-7);c.fillStyle='#8B00FF';
+  c.fillText(String(holidayDay(QUIZ_NUM)),lx+8+c.measureText('Game-').width,bsy+bsh-7);
   // Stars
   const stars=Math.round(((score||0)/9)*5);
   c.textAlign='center';c.font='18px serif';c.fillStyle='#FF1493';
@@ -2334,7 +2379,7 @@ document.getElementById('initial2').addEventListener('input',function(){if(this.
 document.getElementById('initial3').addEventListener('keypress',function(e){if(e.key==='Enter')saveHighScore();});
 
 /* ===== NAV ===== */
-const ALL_NAV_QUIZZES=[{n:101,f:'index.html?id=101',c:'medium'},{n:102,f:'index.html?id=102',c:'hard'},{n:103,f:'index.html?id=103',c:'medium'},{n:104,f:'index.html?id=104',c:'easy'},{n:105,f:'index.html?id=105',c:'easy'}];
+const ALL_NAV_QUIZZES=[{n:101,f:'index.html?id=101',c:'easy'},{n:104,f:'index.html?id=104',c:'easy'},{n:105,f:'index.html?id=105',c:'medium'},{n:103,f:'index.html?id=103',c:'hard'},{n:102,f:'index.html?id=102',c:'hard'}];
 const NAV_GROUPS=[];for(let _gi=0;_gi<ALL_NAV_QUIZZES.length;_gi+=10)NAV_GROUPS.push(ALL_NAV_QUIZZES.slice(_gi,_gi+10));
 const GROUP_LABELS=NAV_GROUPS.map(g=>g[0].n+' – '+g[g.length-1].n);
 let navActiveGroup=Math.min(Math.floor((QUIZ_NUM-1)/10),NAV_GROUPS.length-1);
@@ -2345,7 +2390,7 @@ function renderNavGrid(){
   var tabs=document.getElementById('groupTabs');
   if(tabs&&!tabs.hasChildNodes()){GROUP_LABELS.forEach(function(label,i){var d=document.createElement('div');d.className='group-tab'+(i===navActiveGroup?' active':'');d.textContent=label;d.onclick=function(){showNavGroup(i);};tabs.appendChild(d);});}
   var quizzes=NAV_GROUPS[navActiveGroup]||[];
-  quizzes.forEach(function(q){var a=document.createElement('a');var played=hasPlayedQuiz(q.n);var isCurrent=q.n===QUIZ_NUM;a.className=played?'played'+(isCurrent?' current':''):q.c+(isCurrent?' current':'');a.textContent=(q.n>100?q.n-100:q.n);a.href='index.html?id='+q.n;grid.appendChild(a);});
+  quizzes.forEach(function(q){var a=document.createElement('a');var played=hasPlayedQuiz(q.n);var isCurrent=q.n===QUIZ_NUM;a.className=played?'played'+(isCurrent?' current':''):q.c+(isCurrent?' current':'');a.textContent=(q.n>100?holidayDay(q.n):q.n);a.href='index.html?id='+q.n;grid.appendChild(a);});
   updateNavStatus();
 }
 function updateNavStatus(){
@@ -2749,7 +2794,7 @@ function _showBonusCard(score){
   const bc=document.getElementById('bonus-card');
   if(bc){bc.style.borderColor='#FFD700';bc.style.background='linear-gradient(135deg,#fffdf0,#fff8f0)';}
   const bi=document.getElementById('bonus-icon');if(bi)bi.textContent='\uD83C\uDFB8';
-  const bt=document.getElementById('bonus-title');if(bt){bt.textContent='Bonus Grid Unlocked!';bt.style.color='#8B00FF';}
+  const bt=document.getElementById('bonus-title');if(bt){bt.textContent='Bonus Game Unlocked!';bt.style.color='#8B00FF';}
   const bd2=document.getElementById('bonus-desc');if(bd2)bd2.textContent=bonusQ?bonusQ.a.join(' \u00b7 '):'';
   const br=document.getElementById('bonus-req');if(br){br.textContent='\uD83C\uDFC6 Earned with score of '+score+'/9';br.style.color='#28a745';}
   if(bc&&!bc.querySelector('a')){
@@ -2784,8 +2829,9 @@ function getLocalDateStr(d){
 }
 function getDailyQuizId(){
   // HOLIDAY WEEK: all five grids are open. With no ?id, start the player on the first day they haven't finished.
-  for(var n=101;n<=105;n++){ var lv={};try{lv=JSON.parse(localStorage.getItem('liveGrid_quiz'+n)||'{}')||{};}catch(e){} if(!lv.done && !(parseInt(localStorage.getItem('quiz'+n+'Score')||'0')>0)) return n; }
-  return 101;
+  var _ord=window.HOLIDAY_ORDER||[101,102,103,104,105];
+  for(var _i=0;_i<_ord.length;_i++){ var n=_ord[_i]; var lv={};try{lv=JSON.parse(localStorage.getItem('liveGrid_quiz'+n)||'{}')||{};}catch(e){} if(!lv.done && !(parseInt(localStorage.getItem('quiz'+n+'Score')||'0')>0)) return n; }
+  return _ord[0];
 }
 function quizInit(){
   const params=new URLSearchParams(window.location.search);
@@ -2805,7 +2851,7 @@ function quizInit(){
     if(inp) inp.placeholder=rfKeys.includes(key)?'R/F':yesNoKeys.includes(key)?'Y/N':chOptions[key]?'Pick':'Answer';
   });
   const dl=document.getElementById('today-label');
-  if(dl) dl.textContent='Holiday Week \u00b7 Day '+(n-100)+' of 5';
+  if(dl) dl.textContent='Five Days of Christmas \u00b7 Game '+holidayDay(n)+' of 5';
   const dt=document.getElementById('today-title'); if(dt) dt.textContent=q.t;
   const da=document.getElementById('today-artists'); if(da) da.textContent=q.a.join(', ');
   const dc={easy:'--badge-color:#28a745;--badge-glow:rgba(40,167,69,0.4)',medium:'--badge-color:#fd7e14;--badge-glow:rgba(253,126,20,0.4)',hard:'--badge-color:#dc3545;--badge-glow:rgba(220,53,69,0.4)'};
@@ -3059,7 +3105,7 @@ function drawGridOnCassette(ctx, W, H) {
 <script>
 /* ===== HOLIDAY WEEK QUIZ DATA (ids 101-105 so scores never collide with the main quizzes) ===== */
 window.QUIZ_DATA=[
-{n:101,d:'medium',t:'Day 1: Christmas Wrapping',
+{n:101,d:'easy',t:'Game 1: Christmas Wrapping',
  a:['On the A Very Special Christmas Album','Sang on Band Aid','Wrote a Christmas Song'],
  r:['Female Lead','From UK or Ireland','From US or Canada'],
  ans:{
@@ -3074,21 +3120,21 @@ window.QUIZ_DATA=[
   '2-2':['The Waitresses','Run-DMC','Billy Squier','Dan Fogelberg','Ramones','Weird Al Yankovic','Prince','Bryan Adams','Amy Grant','Alabama','New Kids on the Block']
  },
  mc:{
-  '0-0':['Whitney Houston','Cyndi Lauper','Pat Benatar','Debbie Gibson'],
-  '0-1':['Bananarama','The Go-Go\'s','The Bangles','Salt-N-Pepa'],
-  '0-2':['The Waitresses','Blondie','Heart','Tiffany'],
-  '1-0':['Eurythmics','The Police','Duran Duran','Wham!'],
-  '1-1':['Spandau Ballet','Depeche Mode','The Cure','Def Leppard'],
-  '1-2':['Shakin Stevens','Simple Minds','The Smiths','Tears for Fears'],
-  '2-0':['Bon Jovi','Journey','Van Halen','Huey Lewis and the News'],
-  '2-1':['Kool & the Gang','Earth, Wind & Fire','The Commodores','Lionel Richie'],
-  '2-2':['Billy Squier','Rick Springfield','John Waite','Loverboy']
+  '0-0':['Madonna','Elvis Presley','Bing Crosby','Frank Sinatra'],
+  '0-1':['Bananarama','Bon Jovi','Run-DMC','Van Halen'],
+  '0-2':['The Waitresses','Bing Crosby','Nat King Cole','Gene Autry'],
+  '1-0':['Sting','Mariah Carey','Michael Buble','Bing Crosby'],
+  '1-1':['George Michael','Mariah Carey','Michael Buble','Bing Crosby'],
+  '1-2':['Wham!','Mariah Carey','Michael Buble','Bing Crosby'],
+  '2-0':['Bruce Springsteen','Boy George','Simon Le Bon','Spandau Ballet'],
+  '2-1':['Kool & the Gang','Bing Crosby','Elvis Presley','Frank Sinatra'],
+  '2-2':['Run-DMC','Boy George','Duran Duran','Spandau Ballet']
  },
  yn:[],rf:[],ch:{},
- notes:['Wrote a Christmas Song means an original Christmas song (not a cover) released between 1980 and 1989.','Two squares here are rare: only two acts fit each one.','<i>A Very Special Christmas</i> came out in October 1987 and raised money for the Special Olympics.'],
- og:{title:"Len's 80sMusicGame.com \u2014 Holiday Week Day 1: Christmas Wrapping",desc:'80s Christmas trivia grid. Match the artists to the categories.',url:''}
+ notes:['Wrote a Christmas Song means an original Christmas song (not a cover) released between 1980 and 1989.','Easy start to the Five Days of Christmas: every square has one big-name answer.','<i>A Very Special Christmas</i> came out in October 1987 and raised money for the Special Olympics.'],
+ og:{title:"The Five Days of Christmas: 80sMusicGame Edition \u2014 Game 1: Christmas Wrapping",desc:'80s Christmas trivia grid. Match the artists to the categories.',url:''}
 },
-{n:102,d:'hard',t:'Day 2: Little Drummer Boy',
+{n:102,d:'hard',t:'Game 5: Little Drummer Boy',
  a:['Covered a Carol','UK Top 10 Christmas Hit','Christmas Song 1980-83'],
  r:['Solo Male Artist','Female-Fronted Act','Male Group or Duo'],
  ans:{
@@ -3115,9 +3161,9 @@ window.QUIZ_DATA=[
  },
  yn:[],rf:[],ch:{},
  notes:['Covered a Carol means an 80s recording of a Christmas standard or a traditional carol.','UK Top 10 Christmas Hit means a holiday single that reached the UK Top 10 between 1980 and 1989. Singers on Band Aid II (1989) count.','Christmas Song 1980-83 means a Christmas song first released in those years.'],
- og:{title:"Len's 80sMusicGame.com \u2014 Holiday Week Day 2: Little Drummer Boy",desc:'80s Christmas trivia grid. Covers, chart hits and the early-80s wave.',url:''}
+ og:{title:"The Five Days of Christmas: 80sMusicGame Edition \u2014 Game 5: Little Drummer Boy",desc:'80s Christmas trivia grid. Covers, chart hits and the early-80s wave.',url:''}
 },
-{n:103,d:'medium',t:'Day 3: Deep Cuts',
+{n:103,d:'hard',t:'Game 4: Deep Cuts',
  a:['Bowie & Bing','The Waitresses','The Pogues'],
  r:['Year Their Christmas Song Came Out','Name a Lead Singer','UK Chart Peak'],
  ans:{
@@ -3142,9 +3188,9 @@ window.QUIZ_DATA=[
   '2-2':['#1','#2','#5','#20']
  },
  notes:['The songs: Bowie &amp; Bing Crosby\'s "Peace on Earth/Little Drummer Boy," The Waitresses\' "Christmas Wrapping" and The Pogues\' "Fairytale of New York" with Kirsty MacColl.','Bowie refused to sing "Little Drummer Boy" on its own, so the show\'s writers wrote "Peace on Earth" as a counter-melody in about an hour. Bing Crosby died a month after the session.','In "Christmas Wrapping" the narrator runs out for cranberries on Christmas Eve. In the 90s, Save Ferris covered it with the lyrics rewritten from a Jewish perspective.'],
- og:{title:"Len's 80sMusicGame.com \u2014 Holiday Week Day 3: Deep Cuts",desc:'Three 80s Christmas classics, nine squares.',url:''}
+ og:{title:"The Five Days of Christmas: 80sMusicGame Edition \u2014 Game 4: Deep Cuts",desc:'Three 80s Christmas classics, nine squares.',url:''}
 },
-{n:104,d:'easy',t:'Day 4: Name That Song',
+{n:104,d:'easy',t:'Game 2: Name That Song',
  a:['1980-82','1983-85','1986-88'],
  r:['Song by a UK or Irish Act','Song by a US or Canadian Act','UK Top 10 Christmas Hit'],
  ans:{
@@ -3171,9 +3217,9 @@ window.QUIZ_DATA=[
  },
  yn:[],rf:[],ch:{},
  notes:['Answers are song titles, and the same song can count in more than one square. Years are the original release year.','Run-DMC\'s "Christmas in Hollis" plays in <i>Die Hard</i> (1988).'],
- og:{title:"Len's 80sMusicGame.com \u2014 Holiday Week Day 4: Name That Holiday Song",desc:'Name an 80s Christmas song for each square.',url:''}
+ og:{title:"The Five Days of Christmas: 80sMusicGame Edition \u2014 Game 2: Name That Song",desc:'Name an 80s Christmas song for each square.',url:''}
 },
-{n:105,d:'easy',t:'Day 5: 80s or Not?',
+{n:105,d:'medium',t:'Game 3: 80s or Not?',
  a:['The Kinks','Ramones','Adam Sandler'],
  r:['Their Holiday Song: 80s or Not?','Year It Came Out','Another 80s Song by Them'],
  ans:{
@@ -3196,7 +3242,7 @@ window.QUIZ_DATA=[
   '2-2':['None','Lazy Sunday','Hanukkah Blessings','The Thanksgiving Song']
  },
  notes:['The songs: The Kinks\' "Father Christmas," Ramones\' "Merry Christmas (I Don\'t Want to Fight Tonight)" and Adam Sandler\'s "The Chanukah Song."','More holiday songs people swear are 80s but aren\'t: Paul McCartney\'s "Wonderful Christmastime" (1979), Kurtis Blow\'s "Christmas Rappin\'" (1979) and Tom Petty\'s "Christmas All Over Again" (1992).'],
- og:{title:"Len's 80sMusicGame.com \u2014 Holiday Week Day 5: 80s or Not?",desc:'Three holiday songs that feel 80s. Are they?',url:''}
+ og:{title:"The Five Days of Christmas: 80sMusicGame Edition \u2014 Game 3: 80s or Not?",desc:'Three holiday songs that feel 80s. Are they?',url:''}
 }
 ];
 
