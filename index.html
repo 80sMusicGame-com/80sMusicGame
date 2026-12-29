@@ -3203,5 +3203,43 @@ function showEndScreen(){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<!-- ===== STICKY BAR: live score + donation button (change the words on the line marked WORDING) ===== -->
+<style>
+body{padding-bottom:90px;}
+#stickyBar{position:fixed;left:0;right:0;bottom:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;justify-content:center;align-items:center;gap:8px;padding:0 8px;pointer-events:none;}
+#stickyScore,#stickyCoffee{padding:9px 16px;border-radius:24px;font-family:'Oxanium',Arial,sans-serif;font-weight:700;font-size:1em;line-height:1.3;white-space:nowrap;border:2px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.35);}
+#stickyScore{background:linear-gradient(135deg,#FF1493,#8B00FF);color:#fff;transition:transform .25s;}
+#stickyScore b{color:#FFDD00;font-size:1.1em;}
+#stickyScore.bump{transform:scale(1.14);}
+#stickyCoffee{pointer-events:auto;background:#FFDD00;color:#000;text-decoration:none;}
+#stickyCoffee.away{display:none;}
+@media (max-width:620px){#stickyCoffee .sc-long{display:none;}}
+@media (max-width:430px){#stickyScore,#stickyCoffee{font-size:.9em;padding:9px 13px;}}
+@media (max-width:360px){#stickyBar{gap:5px;padding:0 4px;}#stickyScore,#stickyCoffee{font-size:.8em;padding:8px 10px;}}
+</style>
+<div id="stickyBar">
+  <div id="stickyScore" aria-live="polite">&#127928; Score: <b id="stickyScoreNum">0</b> / <span id="stickyScoreMax">9</span></div>
+  <a id="stickyCoffee" href="https://buymeacoffee.com/80smusicgame" target="_blank" rel="noopener noreferrer"
+    onclick="try{gtag('event','coffee_click',{location:'sticky_bar',quiz_number:window.QUIZ_NUM});}catch(e){}">&#9749; <span class="sc-long">Love the game? </span>Buy Len a Coffee</a><!-- WORDING -->
+</div>
+<script>
+(function(){
+  /* Live score: watches the squares, so it follows every graded answer and a game restored after a refresh */
+  var pill=document.getElementById('stickyScore'),num=document.getElementById('stickyScoreNum'),max=document.getElementById('stickyScoreMax'),last=null;
+  function refresh(){
+    var total=document.querySelectorAll('.cell').length,ok=document.querySelectorAll('.cell.correct').length;
+    if(!total||ok===last) return;
+    if(last!==null&&ok>last){pill.classList.add('bump');setTimeout(function(){pill.classList.remove('bump');},300);}
+    last=ok;num.textContent=ok;max.textContent=total;
+  }
+  var grid=document.querySelector('.grid');
+  if(grid) new MutationObserver(refresh).observe(grid,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+  refresh();
+  /* Hide the sticky coffee button while the big coffee card is on screen, so players never see two asks at once. The score stays. */
+  var coffee=document.getElementById('stickyCoffee'),card=document.getElementById('coffeeCard');
+  if(card&&'IntersectionObserver' in window)
+    new IntersectionObserver(function(es){coffee.classList.toggle('away',es[es.length-1].isIntersecting);}).observe(card);
+})();
+</script>
 </body>
 </html>
